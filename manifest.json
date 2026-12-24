@@ -1,0 +1,19 @@
+{
+  "name": "Gworkout",
+  "short_name": "Gworkout",
+  "description": "Painel de treino Upper/Lower, cargas com incremento de 1 kg, corrida e análises",
+  "start_url": "/workout-by-grazi-mazzalli-/",
+  "scope": "/workout-by-grazi-mazzalli-/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0f17",
+  "theme_color": "#0b0f17",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
