@@ -456,6 +456,13 @@
       alert(`✅ ${day.title} salvo! Volume: ${vol.toLocaleString('pt-BR')} kg.`);
     }
 
+    function deleteStrengthHistory(idx) {
+      if (!confirm('Excluir este treino de força do histórico?')) return;
+      state.history.splice(idx, 1);
+      saveState();
+      renderCalendar();
+    }
+
     function renderEvolution() {
       const ins = document.getElementById('insightsBox');
       const last = state.history[0];
@@ -510,8 +517,14 @@
         const iso = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
         grid.innerHTML += `<div class="aspect-square rounded-xl flex items-center justify-center text-xs font-bold ${set.has(iso) ? 'bg-sky-400 text-[#071a2f]' : 'surface-2'}">${d}</div>`;
       }
-      document.getElementById('historyList').innerHTML = state.history.slice(0, 12).map(h =>
-        `<div class="surface-2 rounded-xl px-3 py-2 flex justify-between"><span><strong>${h.title}</strong> • ${h.date}</span><span class="text-sky-300 font-bold">${h.volume.toLocaleString('pt-BR')} kg</span></div>`
+      document.getElementById('historyList').innerHTML = state.history.slice(0, 20).map((h, idx) =>
+        `<div class="surface-2 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+          <span><strong>${h.title}</strong> • ${h.date}</span>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="text-sky-300 font-bold">${h.volume.toLocaleString('pt-BR')} kg</span>
+            <button type="button" onclick="deleteStrengthHistory(${idx})" class="text-rose-300 text-xs underline">Excluir</button>
+          </div>
+        </div>`
       ).join('') || '<p class="text-[#9fb0c9]">Sem registros ainda.</p>';
     }
 
