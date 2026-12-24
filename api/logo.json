@@ -1,0 +1,14 @@
+{
+  "brand": "G-TRACK",
+  "tagline": "WORKOUT TRACKER",
+  "theme": {
+    "background": "#0b101b",
+    "surface": "#121a2d",
+    "gradient": ["#22d3ee", "#3b82f6", "#f97316"]
+  },
+  "assets": {
+    "favicon": "./assets/g-track-logo.png",
+    "icon192": "./assets/icon-192.png",
+    "icon512": "./assets/icon-512.png"
+  }
+}
