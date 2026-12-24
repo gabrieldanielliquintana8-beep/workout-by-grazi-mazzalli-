@@ -6,20 +6,21 @@
   <title>Corrida 21K & Replanejamento — Gabriel</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    body { background: #f8fafc; color: #0f172a; font-family: system-ui, -apple-system, sans-serif; }
-    .card { background: #ffffff; border: 1px solid #e2e8f0; }
+    body { background: #f8fafc; color: #0f172a; font-family: system-ui, -apple-system, sans-serif; overflow-x: hidden; }
+    .card { background: #ffffff; border: 1px solid #e2e8f0; min-width: 0; }
     .pill-on { background: #1d4ed8; color: #ffffff; }
     .pill-off { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+    .field { width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; }
   </style>
 </head>
 <body class="min-h-screen pb-16">
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
     <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-      <div>
-        <h1 class="text-base sm:text-lg font-extrabold text-slate-900">🏃 Corrida 21K • Ciência & Aderência</h1>
-        <p class="text-xs text-slate-500">Base: 9 km/1h • 6 km @6:30 • Cuidado platô tibial esquerdo</p>
+      <div class="min-w-0">
+        <h1 class="text-base sm:text-lg font-extrabold text-slate-900 truncate">🏃 Corrida 21K • Ciência & Aderência</h1>
+        <p class="text-xs text-slate-500 truncate">Base: 9 km/1h (~6:40 • 9,0 km/h) • 6 km @6:30 (9,2 km/h) • Platô tibial esq.</p>
       </div>
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-2 shrink-0">
         <button type="button" onclick="copyCoachBrief()" class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold px-3 py-2 rounded-xl">
           📋 Brief p/ IA
         </button>
@@ -28,156 +29,288 @@
         </a>
       </div>
     </div>
+    <nav class="max-w-5xl mx-auto px-4 pb-2.5 flex gap-2 overflow-x-auto text-xs">
+      <button type="button" id="nav-treino" onclick="switchSection('treino')" class="pill-on font-bold px-3.5 py-1.5 rounded-full whitespace-nowrap">
+        Treino & Aderência
+      </button>
+      <button type="button" id="nav-calc" onclick="switchSection('calc')" class="pill-off font-bold px-3.5 py-1.5 rounded-full whitespace-nowrap">
+        Calculador Pace & Esteira
+      </button>
+      <button type="button" id="nav-guia" onclick="switchSection('guia')" class="pill-off font-bold px-3.5 py-1.5 rounded-full whitespace-nowrap">
+        Guia Técnico
+      </button>
+    </nav>
   </header>
 
   <main class="max-w-5xl mx-auto px-4 pt-5 space-y-5">
+    <!-- KPIs -->
     <section class="grid grid-cols-2 sm:grid-cols-4 gap-3">
       <div class="card rounded-2xl p-3.5">
         <div class="text-[11px] text-slate-500">Aderência Semanal</div>
         <div id="kpiAdherence" class="text-xl font-extrabold text-blue-700">0%</div>
-        <div id="kpiDoneCount" class="text-[11px] text-slate-500">0/3 sessões</div>
+        <div id="kpiDoneCount" class="text-[11px] text-slate-500">0/3 sessões-chave</div>
       </div>
       <div class="card rounded-2xl p-3.5">
-        <div class="text-[11px] text-slate-500">KM (7 dias)</div>
-        <div id="kpiKm" class="text-xl font-extrabold text-sky-700">0 km</div>
-        <div id="kpiWeekTarget" class="text-[11px] text-slate-500">Alvo: 18 km</div>
+        <div class="text-[11px] text-slate-500">KM & Ritmo Médio (7d)</div>
+        <div id="kpiKm" class="text-xl font-extrabold text-sky-700">0.0 km</div>
+        <div id="kpiAvgSpeed" class="text-[11px] text-slate-500">--:--/km • --.- km/h</div>
       </div>
       <div class="card rounded-2xl p-3.5">
         <div class="text-[11px] text-slate-500">Gasto Corrida (7d)</div>
         <div id="kpiKcal" class="text-xl font-extrabold text-slate-900">0 kcal</div>
-        <div class="text-[11px] text-slate-500">MET + D+</div>
+        <div id="kpiWeekTarget" class="text-[11px] text-slate-500">Alvo: 18 km</div>
       </div>
       <div class="card rounded-2xl p-3.5">
-        <div class="text-[11px] text-slate-500">Risco Joelho / Interferência</div>
+        <div class="text-[11px] text-slate-500">Risco Joelho / Ciclo</div>
         <div id="kpiRisk" class="text-sm font-extrabold text-amber-600 mt-1">Monitorar</div>
-        <div id="kpiProj" class="text-[11px] text-slate-500">21K: 6–12 meses</div>
+        <div id="kpiProj" class="text-[11px] text-slate-500">21K: 12m • S1</div>
       </div>
     </section>
 
-    <section class="card rounded-2xl p-4 space-y-3">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="text-sm font-extrabold text-blue-700 uppercase tracking-wide">1. Parâmetros & Meta 21K</h2>
-        <div class="flex gap-2">
-          <button type="button" onclick="reprojectNextWeek()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold px-3 py-1.5 rounded-xl">
-            ↻ Reprojetar próxima semana
-          </button>
-          <button type="button" onclick="saveConfig()" class="bg-slate-900 text-white text-xs font-bold px-3 py-1.5 rounded-xl">
-            Salvar
-          </button>
+    <!-- SEÇÃO 1: TREINO & ADERÊNCIA -->
+    <div id="sec-treino" class="space-y-5">
+      <section class="card rounded-2xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm font-extrabold text-blue-700 uppercase tracking-wide">1. Parâmetros & Meta 21K</h2>
+          <div class="flex gap-2">
+            <button type="button" onclick="reprojectNextWeek()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold px-3 py-1.5 rounded-xl">
+              ↻ Reprojetar próxima semana
+            </button>
+            <button type="button" onclick="saveConfig()" class="bg-slate-900 text-white text-xs font-bold px-3 py-1.5 rounded-xl">
+              Salvar
+            </button>
+          </div>
         </div>
-      </div>
-      <div class="grid grid-cols-2 sm:grid-cols-6 gap-3 text-xs">
-        <label class="block">
-          <span class="text-slate-500 block mb-1">Peso (kg)</span>
-          <input id="cfgWeight" type="number" step="0.5" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 bg-slate-50" />
-        </label>
-        <label class="block">
-          <span class="text-slate-500 block mb-1">Semana do ciclo</span>
-          <input id="cfgWeek" type="number" min="1" max="36" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 bg-slate-50" />
-        </label>
-        <label class="block">
-          <span class="text-slate-500 block mb-1">Horizonte (meses)</span>
-          <select id="cfgHorizon" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 bg-slate-50">
-            <option value="6">6 meses</option>
-            <option value="9">9 meses</option>
-            <option value="12" selected>12 meses (ideal)</option>
-          </select>
-        </label>
-        <label class="block">
-          <span class="text-slate-500 block mb-1">Alvo KM/sem</span>
-          <input id="cfgTargetKm" type="number" step="1" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 bg-slate-50" />
-        </label>
-        <label class="block">
-          <span class="text-slate-500 block mb-1">Longão alvo (km)</span>
-          <input id="cfgLongKm" type="number" step="1" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 bg-slate-50" />
-        </label>
-        <label class="block">
-          <span class="text-slate-500 block mb-1">Dor joelho (0-10)</span>
-          <input id="cfgPain" type="number" min="0" max="10" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 bg-slate-50" />
-        </label>
-      </div>
-      <div id="coachNote" class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-700"></div>
-    </section>
-
-    <section class="card rounded-2xl p-4 space-y-3">
-      <div class="flex items-center justify-between">
-        <h2 class="text-sm font-extrabold text-blue-700 uppercase tracking-wide">2. Plano da Semana (Feito vs. Pendente)</h2>
-        <span id="phaseBadge" class="text-xs font-bold bg-blue-50 text-blue-700 px-2.5 py-1 rounded-full">Bloco 1</span>
-      </div>
-      <div id="planChecklist" class="grid sm:grid-cols-3 gap-3 text-xs"></div>
-    </section>
-
-    <section class="card rounded-2xl p-4 space-y-3">
-      <h2 class="text-sm font-extrabold text-blue-700 uppercase tracking-wide">3. Registrar Sessão de Corrida</h2>
-      <div class="grid grid-cols-2 sm:grid-cols-6 gap-3 text-xs">
-        <label class="block">
-          <span class="text-slate-500 block mb-1">Data</span>
-          <input id="rDate" type="date" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 bg-slate-50" />
-        </label>
-        <label class="block">
-          <span class="text-slate-500 block mb-1">Slot</span>
-          <select id="rSlot" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 bg-slate-50">
-            <option value="qua_z2">Qua • Base Z2</option>
-            <option value="qui_prog">Qui • Ritmo/Prog</option>
-            <option value="fds_long">FDS • Longão</option>
-            <option value="extra">Extra</option>
-          </select>
-        </label>
-        <label class="block">
-          <span class="text-slate-500 block mb-1">KM</span>
-          <input id="rDist" type="number" step="0.1" value="6" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 bg-slate-50" />
-        </label>
-        <label class="block">
-          <span class="text-slate-500 block mb-1">Tempo (min)</span>
-          <input id="rTime" type="number" step="0.5" value="39" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 bg-slate-50" />
-        </label>
-        <label class="block">
-          <span class="text-slate-500 block mb-1">D+ (m)</span>
-          <input id="rElev" type="number" value="50" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 bg-slate-50" />
-        </label>
-        <label class="block">
-          <span class="text-slate-500 block mb-1">Joelho (0-10)</span>
-          <input id="rPain" type="number" min="0" max="10" value="0" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 bg-slate-50" />
-        </label>
-      </div>
-      <button type="button" onclick="addRun()" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-2.5 rounded-xl text-sm">
-        + Registrar Corrida e Atualizar Aderência
-      </button>
-      <div id="runHistory" class="space-y-2 text-xs pt-2"></div>
-    </section>
-
-    <section class="card rounded-2xl p-4 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h2 class="text-sm font-extrabold text-blue-700 uppercase tracking-wide">4. Guia Técnico por Treino (Aquecimento, Rua & Alongamentos)</h2>
-          <p class="text-xs text-slate-500">Referências calculadas com base no seu cenário (~6:30–6:40/km) e proteção do platô tibial esquerdo.</p>
+        <div class="grid grid-cols-2 sm:grid-cols-6 gap-3 text-xs">
+          <label class="block min-w-0">
+            <span class="text-slate-500 block mb-1">Peso (kg)</span>
+            <input id="cfgWeight" type="number" step="0.5" class="field border border-slate-300 rounded-xl px-2.5 py-2 bg-slate-50" />
+          </label>
+          <label class="block min-w-0">
+            <span class="text-slate-500 block mb-1">Semana do ciclo</span>
+            <input id="cfgWeek" type="number" min="1" max="36" class="field border border-slate-300 rounded-xl px-2.5 py-2 bg-slate-50" />
+          </label>
+          <label class="block min-w-0">
+            <span class="text-slate-500 block mb-1">Horizonte (meses)</span>
+            <select id="cfgHorizon" class="field border border-slate-300 rounded-xl px-2.5 py-2 bg-slate-50">
+              <option value="6">6 meses</option>
+              <option value="9">9 meses</option>
+              <option value="12" selected>12 meses (ideal)</option>
+            </select>
+          </label>
+          <label class="block min-w-0">
+            <span class="text-slate-500 block mb-1">Alvo KM/sem</span>
+            <input id="cfgTargetKm" type="number" step="1" class="field border border-slate-300 rounded-xl px-2.5 py-2 bg-slate-50" />
+          </label>
+          <label class="block min-w-0">
+            <span class="text-slate-500 block mb-1">Longão alvo (km)</span>
+            <input id="cfgLongKm" type="number" step="1" class="field border border-slate-300 rounded-xl px-2.5 py-2 bg-slate-50" />
+          </label>
+          <label class="block min-w-0">
+            <span class="text-slate-500 block mb-1">Dor joelho (0-10)</span>
+            <input id="cfgPain" type="number" min="0" max="10" class="field border border-slate-300 rounded-xl px-2.5 py-2 bg-slate-50" />
+          </label>
         </div>
-        <div id="guideTabs" class="flex flex-wrap gap-1.5 text-xs"></div>
-      </div>
+        <div id="coachNote" class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-700"></div>
+      </section>
 
-      <div id="guideContent" class="space-y-3 text-xs"></div>
+      <section class="card rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-sm font-extrabold text-blue-700 uppercase tracking-wide">2. Plano da Semana (Feito vs. Pendente)</h2>
+          <span id="phaseBadge" class="text-xs font-bold bg-blue-50 text-blue-700 px-2.5 py-1 rounded-full shrink-0">Ciclo • S1</span>
+        </div>
+        <div id="planChecklist" class="grid sm:grid-cols-3 gap-3 text-xs"></div>
+      </section>
 
-      <div class="overflow-x-auto pt-2">
-        <table class="w-full text-xs text-left border-collapse">
-          <thead>
-            <tr class="border-b border-slate-200 text-slate-500">
-              <th class="py-2 pr-3">Dia</th>
-              <th class="py-2 pr-3">Força</th>
-              <th class="py-2 pr-3">Corrida</th>
-              <th class="py-2">Critério</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-100">
-            <tr><td class="py-2 font-bold">Seg</td><td>Upper A</td><td>Opcional 15–20m Z2</td><td>Sem impacto extra em pernas</td></tr>
-            <tr><td class="py-2 font-bold">Ter</td><td>Lower A</td><td>Sem corrida</td><td>Janela de recuperação de força</td></tr>
-            <tr><td class="py-2 font-bold">Qua</td><td>Mobilidade</td><td>Base Z2</td><td>Consolidação aeróbica + platô tibial</td></tr>
-            <tr><td class="py-2 font-bold">Qui</td><td>Upper B</td><td>Progressivo / Ritmo</td><td>Substitui o "meio-termo" solto</td></tr>
-            <tr><td class="py-2 font-bold">Sex</td><td>Lower B</td><td>Sem corrida</td><td>Evita fadiga excêntrica pré-longão</td></tr>
-            <tr><td class="py-2 font-bold">Sáb/Dom</td><td>Livre</td><td>Longão + 1 Folga</td><td>Específico de meia maratona</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+      <section class="card rounded-2xl p-4 space-y-3">
+        <h2 class="text-sm font-extrabold text-blue-700 uppercase tracking-wide">3. Registrar Sessão de Corrida</h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 text-xs">
+          <label class="block min-w-0 sm:col-span-3">
+            <span class="text-slate-500 block mb-1">Data</span>
+            <input id="rDate" type="date" class="field border border-slate-300 rounded-xl px-2.5 py-2 bg-slate-50" />
+          </label>
+          <label class="block min-w-0 sm:col-span-4">
+            <span class="text-slate-500 block mb-1">Tipo / Slot</span>
+            <select id="rSlot" onchange="toggleIntervalBox()" class="field border border-slate-300 rounded-xl px-2.5 py-2 bg-slate-50">
+              <option value="qua_z2">Base Z2 (Aeróbico leve)</option>
+              <option value="qui_prog">Ritmo / Progressivo</option>
+              <option value="tiros_int">Tiros / Intervalado</option>
+              <option value="tempo_lim">Limiar / Tempo Run</option>
+              <option value="fds_long">Longão (21K)</option>
+              <option value="regen">Regenerativo / Trote</option>
+              <option value="extra">Extra / Prova</option>
+            </select>
+          </label>
+          <label class="block min-w-0 sm:col-span-2">
+            <span class="text-slate-500 block mb-1">Distância (km)</span>
+            <input id="rDist" type="number" step="0.1" value="6" class="field border border-slate-300 rounded-xl px-2.5 py-2 bg-slate-50" />
+          </label>
+          <label class="block min-w-0 sm:col-span-3">
+            <span class="text-slate-500 block mb-1">Tempo total (min)</span>
+            <input id="rTime" type="number" step="0.5" value="39" class="field border border-slate-300 rounded-xl px-2.5 py-2 bg-slate-50" />
+          </label>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+          <label class="block min-w-0">
+            <span class="text-slate-500 block mb-1">D+ Elevação (m)</span>
+            <input id="rElev" type="number" value="50" class="field border border-slate-300 rounded-xl px-2.5 py-2 bg-slate-50" />
+          </label>
+          <label class="block min-w-0">
+            <span class="text-slate-500 block mb-1">Local</span>
+            <select id="rSurface" class="field border border-slate-300 rounded-xl px-2.5 py-2 bg-slate-50">
+              <option value="Rua">Rua / Asfalto</option>
+              <option value="Esteira">Esteira</option>
+              <option value="Pista">Pista / Parque</option>
+            </select>
+          </label>
+          <label class="block min-w-0">
+            <span class="text-slate-500 block mb-1">Joelho esq. (0-10)</span>
+            <input id="rPain" type="number" min="0" max="10" value="0" class="field border border-slate-300 rounded-xl px-2.5 py-2 bg-slate-50" />
+          </label>
+          <label class="block min-w-0">
+            <span class="text-slate-500 block mb-1">Esforço PSE (1-10)</span>
+            <input id="rRpe" type="number" min="1" max="10" value="5" class="field border border-slate-300 rounded-xl px-2.5 py-2 bg-slate-50" />
+          </label>
+        </div>
+
+        <!-- Detalhes de Tiros / Intervalado (e opcional para qualquer treino) -->
+        <div id="intervalBox" class="bg-blue-50/70 border border-blue-200 rounded-2xl p-3.5 space-y-3 text-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-blue-900">⚡ Detalhes de Tiros / Intervalado & Execução</span>
+            <span class="text-[11px] text-blue-700">Pace + Esteira calculados automaticamente</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <label class="block min-w-0">
+              <span class="text-slate-600 block mb-1">Qtd. tiros / séries</span>
+              <input id="rRepsCount" type="number" min="0" placeholder="Ex: 8" class="field border border-blue-200 rounded-xl px-2.5 py-2 bg-white" />
+            </label>
+            <label class="block min-w-0">
+              <span class="text-slate-600 block mb-1">Distância do tiro (m)</span>
+              <input id="rRepDistM" type="number" min="0" step="50" placeholder="Ex: 400" class="field border border-blue-200 rounded-xl px-2.5 py-2 bg-white" />
+            </label>
+            <label class="block min-w-0">
+              <span class="text-slate-600 block mb-1">Ritmo do tiro (min/km)</span>
+              <input id="rRepPace" type="text" placeholder="Ex: 5:15" oninput="syncRepSpeedFromPace()" class="field border border-blue-200 rounded-xl px-2.5 py-2 bg-white" />
+            </label>
+            <label class="block min-w-0">
+              <span class="text-slate-600 block mb-1">Esteira do tiro (km/h)</span>
+              <input id="rRepSpeed" type="number" step="0.1" placeholder="Ex: 11.4" oninput="syncRepPaceFromSpeed()" class="field border border-blue-200 rounded-xl px-2.5 py-2 bg-white" />
+            </label>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="block min-w-0">
+              <span class="text-slate-600 block mb-1">Recuperação entre tiros</span>
+              <input id="rRestDesc" type="text" placeholder="Ex: 90s trote leve / 200m caminhada" class="field border border-blue-200 rounded-xl px-2.5 py-2 bg-white" />
+            </label>
+            <label class="block min-w-0">
+              <span class="text-slate-600 block mb-1">Como foi o treino / observações</span>
+              <input id="rNotes" type="text" placeholder="Ex: fechei bem, vento contra, sem dor no platô" class="field border border-blue-200 rounded-xl px-2.5 py-2 bg-white" />
+            </label>
+          </div>
+        </div>
+
+        <button type="button" onclick="addRun()" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-2.5 rounded-xl text-sm">
+          + Registrar Corrida e Atualizar Aderência
+        </button>
+        <div id="runHistory" class="space-y-2 text-xs pt-2"></div>
+      </section>
+    </div>
+
+    <!-- SEÇÃO 2: CALCULADOR DE PACE & CONVERSOR ESTEIRA -->
+    <div id="sec-calc" class="hidden space-y-5">
+      <section class="grid sm:grid-cols-2 gap-4">
+        <div class="card rounded-2xl p-4 space-y-3 text-xs">
+          <h2 class="text-sm font-extrabold text-blue-700 uppercase tracking-wide">Conversor Esteira ↔ Pace</h2>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="block min-w-0">
+              <span class="text-slate-500 block mb-1">Velocidade Esteira (km/h)</span>
+              <input id="convSpeed" type="number" step="0.1" value="9.2" oninput="convertFromSpeed()" class="field border border-slate-300 rounded-xl px-3 py-2 bg-slate-50 font-bold" />
+            </label>
+            <label class="block min-w-0">
+              <span class="text-slate-500 block mb-1">Pace (mm:ss / km)</span>
+              <input id="convPace" type="text" value="06:31" oninput="convertFromPace()" class="field border border-slate-300 rounded-xl px-3 py-2 bg-slate-50 font-bold" />
+            </label>
+          </div>
+          <div id="convSummary" class="bg-blue-50 border border-blue-200 rounded-xl p-3 text-blue-950 font-semibold"></div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 text-slate-500">
+                  <th class="py-1.5">Esteira (km/h)</th>
+                  <th class="py-1.5">Pace (min/km)</th>
+                  <th class="py-1.5">Zona típica</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-slate-700">
+                <tr><td class="py-1.5">8.0 km/h</td><td>7:30 /km</td><td>Regenerativo / Z1–Z2</td></tr>
+                <tr><td class="py-1.5">8.8 km/h</td><td>6:49 /km</td><td>Base Z2 / Longão</td></tr>
+                <tr><td class="py-1.5">9.2 km/h</td><td>6:31 /km</td><td>Sua base atual (6 km)</td></tr>
+                <tr><td class="py-1.5">10.0 km/h</td><td>6:00 /km</td><td>Progressivo / Limiar inicial</td></tr>
+                <tr><td class="py-1.5">11.5 km/h</td><td>5:13 /km</td><td>Tiros curtos / 400–800m</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card rounded-2xl p-4 space-y-3 text-xs">
+          <h2 class="text-sm font-extrabold text-blue-700 uppercase tracking-wide">Calculador de Pace & Projeções</h2>
+          <div class="grid grid-cols-3 gap-2.5">
+            <label class="block min-w-0">
+              <span class="text-slate-500 block mb-1">Distância (km)</span>
+              <input id="calcDist" type="number" step="0.1" value="9" oninput="calcPacePlan()" class="field border border-slate-300 rounded-xl px-2.5 py-2 bg-slate-50 font-bold" />
+            </label>
+            <label class="block min-w-0">
+              <span class="text-slate-500 block mb-1">Tempo (min)</span>
+              <input id="calcMins" type="number" step="0.5" value="60" oninput="calcPacePlan()" class="field border border-slate-300 rounded-xl px-2.5 py-2 bg-slate-50 font-bold" />
+            </label>
+            <label class="block min-w-0">
+              <span class="text-slate-500 block mb-1">Resultado</span>
+              <div id="calcPaceOut" class="border border-blue-200 bg-blue-50 text-blue-900 rounded-xl px-2.5 py-2 font-extrabold truncate">--:--/km</div>
+            </label>
+          </div>
+          <div id="calcSpeedOut" class="text-slate-600 font-semibold">Velocidade equivalente: --.- km/h</div>
+          <div id="raceProjections" class="grid grid-cols-2 gap-2 pt-1"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- SEÇÃO 3: GUIA TÉCNICO -->
+    <div id="sec-guia" class="hidden space-y-5">
+      <section class="card rounded-2xl p-4 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-extrabold text-blue-700 uppercase tracking-wide">Guia Técnico por Treino (Pace + Esteira)</h2>
+            <p class="text-xs text-slate-500">Aquecimento, organização na rua/esteira, faixas de ritmo e alongamentos pós-treino.</p>
+          </div>
+          <div id="guideTabs" class="flex flex-wrap gap-1.5 text-xs"></div>
+        </div>
+
+        <div id="guideContent" class="space-y-3 text-xs"></div>
+
+        <div class="overflow-x-auto pt-2">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-500">
+                <th class="py-2 pr-3">Dia</th>
+                <th class="py-2 pr-3">Força</th>
+                <th class="py-2 pr-3">Corrida</th>
+                <th class="py-2">Critério</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr><td class="py-2 font-bold">Seg</td><td>Upper A</td><td>Opcional 15–20m Z2 (7,8–8,6 km/h)</td><td>Sem impacto extra em pernas</td></tr>
+              <tr><td class="py-2 font-bold">Ter</td><td>Lower A</td><td>Sem corrida</td><td>Janela de recuperação de força</td></tr>
+              <tr><td class="py-2 font-bold">Qua</td><td>Mobilidade</td><td>Base Z2 (8,3–9,0 km/h)</td><td>Consolidação aeróbica + platô tibial</td></tr>
+              <tr><td class="py-2 font-bold">Qui</td><td>Upper B</td><td>Progressivo / Tiros (9,2–11,8 km/h)</td><td>Substitui o ritmo intermediário solto</td></tr>
+              <tr><td class="py-2 font-bold">Sex</td><td>Lower B</td><td>Sem corrida</td><td>Evita fadiga excêntrica pré-longão</td></tr>
+              <tr><td class="py-2 font-bold">Sáb/Dom</td><td>Livre</td><td>Longão 21K (8,3–9,1 km/h) + Folga</td><td>Específico de meia maratona</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
   </main>
 
   <script>
@@ -185,68 +318,178 @@
     const RUN_KEY = 'corrida_gabriel_v1';
     const STRENGTH_KEY = 'plano_treino_gabriel_v6';
 
+    const SLOT_LABELS = {
+      qua_z2: 'Base Z2',
+      qui_prog: 'Ritmo / Prog',
+      tiros_int: 'Tiros / Intervalado',
+      tempo_lim: 'Limiar / Tempo',
+      fds_long: 'Longão',
+      regen: 'Regenerativo',
+      extra: 'Extra / Prova'
+    };
+
     const DEFAULT_DATA = {
-      profile: { weight: 80, week: 1, horizonMonths: 12, targetKm: 18, longKm: 10, kneePain: 0, lastAdjustment: 'Base inicial calibrada (9 km/1h + 6 km @6:30).' },
+      profile: { weight: 80, week: 1, horizonMonths: 12, targetKm: 18, longKm: 10, kneePain: 0, lastAdjustment: 'Base inicial calibrada (9 km/1h • 9,0 km/h; 6 km @6:30 • 9,2 km/h).' },
       runs: []
     };
 
     const SESSION_GUIDES = {
       qua_z2: {
         label: 'Qua • Base Z2',
-        subtitle: 'Aeróbico leve e absorção de impacto (sem zona cinza)',
-        pace: '6:40 – 7:20 min/km (~8,2 – 9,0 km/h) • PSE 3–4/10',
-        structure: '5 min aquecimento → 25–40 min contínuos em Z2 (fala em frases completas) → 3–5 min desaquecimento.',
-        streetPlan: 'Circuito plano ou levemente ondulado (evite descidas íngremes que sobrecarregam o platô tibial). Confira ritmo a cada 1 km.',
-        watchOut: 'Não acelere para acompanhar ninguém. Se o joelho esquerdo passar de 2–3/10, encurte ou troque por bike/caminhada.',
-        warmup: ['Caminhada rápida (3–4 min)', 'Balanço de pernas frente/trás e lateral (2×10 cada)', 'Dorsiflexão de tornozelo na parede (2×10 cada)', '2 acelerações leves de 40–60m'],
-        cooldown: ['Caminhada leve (3 min)', 'Quadríceps em pé (2×30s cada)', 'Panturrilha gastrocnêmio e sóleo (2×30s cada)', 'Flexores de quadril em afundo baixo (2×30s cada)'],
-        tip: 'Respire pelo nariz em trechos curtos para travar o ritmo.'
+        subtitle: 'Aeróbico leve e absorção de impacto',
+        pace: '6:40–7:15 min/km • Esteira 8,3–9,0 km/h • PSE 3–4/10',
+        structure: '5 min aquecimento → 25–40 min contínuos em Z2 → 3–5 min desaquecimento.',
+        streetPlan: 'Plano ou leve inclinação (0,5–1% na esteira). Evite descidas fortes que sobrecarregam o platô tibial.',
+        watchOut: 'Não acelere por ego. Se dor no joelho esquerdo ≥ 3/10, reduza tempo ou troque por bike.',
+        warmup: ['Caminhada rápida (3–4 min)', 'Balanço de pernas (2×10 cada)', 'Dorsiflexão na parede (2×10)', '2 acelerações leves de 40m'],
+        cooldown: ['Caminhada leve (3 min)', 'Quadríceps (2×30s)', 'Panturrilha gastrocnêmio/sóleo (2×30s)', 'Flexores de quadril (2×30s)'],
+        tip: 'Fala em frases completas durante todo o percurso.'
+      },
+      tiros_int: {
+        label: 'Tiros / Intervalado',
+        subtitle: 'VO2 máx e economia de corrida com controle de impacto',
+        pace: 'Tiros 5:00–5:40 min/km (10,6–12,0 km/h) • Recuperação 7:30–8:30/km (7,0–8,0 km/h)',
+        structure: '1,5 km leve (8,5 km/h) → 6–10×400m (ou 5–6×800m) com 60–90s pausa → 1 km leve.',
+        streetPlan: 'Em pista ou reta sem semáforos; na esteira, suba e desça velocidade com cuidado (sem pular nas bordas).',
+        watchOut: 'Pare os tiros se perder postura ou sentir pontada no platô tibial. Nunca faça tiros no dia seguinte ao Lower A pesado.',
+        warmup: ['Trote leve (6 min)', 'Mobilidade de quadril e tornozelo', '3 strides progressivos de 60m'],
+        cooldown: ['Trote muito leve (5 min)', 'Posteriores de coxa (2×35s)', 'Glúteo/piriforme (2×35s)', 'Panturrilha (2×35s)'],
+        tip: 'Mantenha todos os tiros no mesmo ritmo — o último não deve ser um sprint desesperado.'
       },
       qui_prog: {
         label: 'Qui • Ritmo / Prog',
-        subtitle: 'Estímulo controlado no lugar do ritmo intermediário solto',
-        pace: 'Início 6:40–7:00 → Miolo 6:15–6:30 → Final 5:50–6:10 min/km • PSE 6–7/10',
-        structure: 'Aquecimento (1–1,5 km) → Blocos progressivos (3–4 km subindo pace) → Desaquecimento (1 km).',
-        streetPlan: 'Reta longa ou ida-e-volta com poucos semáforos. Divida em terços: leve, firme e controlado.',
-        watchOut: 'Evite se o Lower A de terça deixou dor muscular forte ou se o joelho esquerdo estiver sensível.',
-        warmup: ['Trote muito leve (5 min)', 'Mobilidade de quadril 90/90 (2×8 cada)', 'Elevação de joelhos e calcanhares suaves (2×15s)', '3 strides de 60–80m com 45s de pausa'],
-        cooldown: ['Trote regenerativo + caminhada (4–5 min)', 'Posteriores de coxa (2×35s cada)', 'Glúteo/piriforme deitado (2×35s cada)', 'Peitoral e coluna torácica (2×30s)'],
-        tip: 'Termine sentindo que conseguiria fazer mais 1–2 km no ritmo do meio.'
+        subtitle: 'Progressão controlada substituindo o ritmo intermediário solto',
+        pace: '6:45 → 6:20 → 5:55 min/km • Esteira 8,9 → 9,7 → 10,1 km/h • PSE 6–7/10',
+        structure: 'Aquecimento (1–1,5 km) → 3–4 km progressivos → Desaquecimento (1 km).',
+        streetPlan: 'Divida o percurso em 3 blocos no relógio ou aumente 0,4–0,6 km/h por bloco na esteira.',
+        watchOut: 'Evite se o joelho esquerdo estiver reagindo ao treino de força da semana.',
+        warmup: ['Trote leve (5 min)', '90/90 quadril (2×8)', '3 acelerações de 60m'],
+        cooldown: ['Caminhada (4 min)', 'Quadríceps, posteriores e panturrilha (2×30s)'],
+        tip: 'Termine com margem para mais 1–2 km.'
       },
       fds_long: {
         label: 'FDS • Longão',
-        subtitle: 'Resistência específica de 21K com economia energética',
-        pace: '6:35 – 7:15 min/km (últimos 2–3 km podem ir a 6:15–6:25) • PSE 4–5/10',
-        structure: 'Comece 15–20s/km mais lento que o seu 9 km/1h atual; progrida só se a mecânica estiver limpa.',
-        streetPlan: 'Hidratação a cada 30–40 min, rota com sombra/água e teste do tênis/meias da prova.',
-        watchOut: 'Não tente compensar semanas paradas esticando o longão de 9 para 15 km de uma vez.',
-        warmup: ['Caminhada + mobilidade dinâmica (5 min)', 'Ativação de glúteo médio (2×12)', 'Trote inicial bem contido nos primeiros 1–2 km'],
-        cooldown: ['Caminhada de retorno (5 min)', 'Quadríceps, isquiotibiais e panturrilha (30–45s cada)', 'Respiração diafragmática (2 min)'],
-        tip: 'Em treinos acima de 75–90 min no ciclo avançado, teste carboidrato a cada 40–45 min.'
+        subtitle: 'Resistência específica de 21K',
+        pace: '6:35–7:15 min/km • Esteira 8,3–9,1 km/h • PSE 4–5/10',
+        structure: 'Comece 15–20s/km mais lento que o seu 9 km/1h; feche os últimos 2–3 km se estiver inteiro.',
+        streetPlan: 'Hidratação a cada 30–40 min, rota com sombra/água e teste do tênis da prova.',
+        watchOut: 'Não pule de 9 km direto para 15 km após semanas paradas.',
+        warmup: ['Caminhada + mobilidade (5 min)', 'Ativação de glúteo médio (2×12)'],
+        cooldown: ['Caminhada (5 min)', 'Alongamentos globais (30–45s cada)'],
+        tip: 'Em treinos > 75–90 min no ciclo avançado, teste carboidrato a cada 40–45 min.'
       },
-      seg_opt: {
-        label: 'Seg • Opcional Z2',
-        subtitle: 'Manutenção aeróbica curta sem drenar o Upper A',
-        pace: '7:00 – 7:40 min/km (ou bike/caminhada) • PSE 2–3/10',
-        structure: '15–20 min contínuos, sem tiros e sem fadiga.',
-        streetPlan: 'Percurso plano; se for no mesmo dia do Upper A, faça após o treino ou com ≥6h de intervalo.',
-        watchOut: 'Se o sono foi ruim ou o joelho pediu folga, pule sem culpa.',
-        warmup: ['Caminhada leve (2–3 min)', 'Mobilidade de tornozelo e quadril (1 min)'],
-        cooldown: ['Caminhada (2 min)', 'Panturrilha e flexores do quadril (2×30s)'],
-        tip: 'Treino opcional existe para dar frequência, não para bater recorde.'
+      regen: {
+        label: 'Regenerativo',
+        subtitle: 'Soltura leve pós-prova ou pós-semana pesada',
+        pace: '7:15–8:00 min/km • Esteira 7,5–8,3 km/h • PSE 2–3/10',
+        structure: '20–30 min contínuos sem olhar pace de ataque.',
+        streetPlan: 'Plano ou caminhada/trote alternado.',
+        watchOut: 'Se sentir dor articular, troque por bicicleta ergométrica ou repouso.',
+        warmup: ['Caminhada (3 min)'],
+        cooldown: ['Alongamento leve (5 min)'],
+        tip: 'Recuperação ativa não é treino de desempenho.'
       }
     };
 
-    function cloneDefault() {
-      return JSON.parse(JSON.stringify(DEFAULT_DATA));
-    }
-
+    function cloneDefault() { return JSON.parse(JSON.stringify(DEFAULT_DATA)); }
     let data = JSON.parse(localStorage.getItem(RUN_KEY) || 'null');
     if (!data || !data.profile) data = cloneDefault();
     if (!Array.isArray(data.runs)) data.runs = [];
     let activeGuide = 'qua_z2';
 
     $('rDate').value = new Date().toISOString().split('T')[0];
+
+    function paceToSpeed(paceStr) {
+      const m = String(paceStr || '').trim().match(/^(\d+):(\d{1,2})$/);
+      if (!m) return null;
+      const mins = Number(m[1]) + Number(m[2]) / 60;
+      return mins > 0 ? +(60 / mins).toFixed(1) : null;
+    }
+
+    function speedToPace(speedKmh) {
+      const v = Number(speedKmh);
+      if (!v || v <= 0) return '--:--';
+      const totalSec = Math.round(3600 / v);
+      const mm = Math.floor(totalSec / 60);
+      const ss = totalSec % 60;
+      return `${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
+    }
+
+    function decimalMinToPace(decMin) {
+      if (!decMin || !isFinite(decMin) || decMin <= 0) return '--:--';
+      const totalSec = Math.round(decMin * 60);
+      const mm = Math.floor(totalSec / 60);
+      const ss = totalSec % 60;
+      return `${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
+    }
+
+    function syncRepSpeedFromPace() {
+      const v = paceToSpeed($('rRepPace').value);
+      if (v) $('rRepSpeed').value = v;
+    }
+
+    function syncRepPaceFromSpeed() {
+      const v = Number($('rRepSpeed').value);
+      if (v > 0) $('rRepPace').value = speedToPace(v);
+    }
+
+    function toggleIntervalBox() {
+      const isTiros = $('rSlot').value === 'tiros_int';
+      $('intervalBox').classList.toggle('ring-2', isTiros);
+      $('intervalBox').classList.toggle('ring-blue-400', isTiros);
+    }
+
+    function switchSection(sec) {
+      ['treino', 'calc', 'guia'].forEach(k => {
+        $('sec-' + k).classList.toggle('hidden', k !== sec);
+        $('nav-' + k).className = (k === sec ? 'pill-on' : 'pill-off') + ' font-bold px-3.5 py-1.5 rounded-full whitespace-nowrap';
+      });
+      if (sec === 'calc') { convertFromSpeed(); calcPacePlan(); }
+      if (sec === 'guia') renderGuide();
+    }
+
+    function convertFromSpeed() {
+      const v = Number($('convSpeed').value);
+      if (!v || v <= 0) return;
+      const pace = speedToPace(v);
+      $('convPace').value = pace;
+      $('convSummary').textContent = `${v.toFixed(1)} km/h = ${pace} min/km (1 km em ~${Math.round(3600 / v)}s)`;
+    }
+
+    function convertFromPace() {
+      const v = paceToSpeed($('convPace').value);
+      if (!v) return;
+      $('convSpeed').value = v;
+      $('convSummary').textContent = `${$('convPace').value} min/km = ${v.toFixed(1)} km/h na esteira`;
+    }
+
+    function calcPacePlan() {
+      const dist = Number($('calcDist').value) || 0;
+      const mins = Number($('calcMins').value) || 0;
+      if (dist <= 0 || mins <= 0) return;
+      const decPace = mins / dist;
+      const paceStr = decimalMinToPace(decPace);
+      const speed = +(60 / decPace).toFixed(1);
+      $('calcPaceOut').textContent = `${paceStr}/km`;
+      $('calcSpeedOut').textContent = `Velocidade equivalente: ${speed.toFixed(1)} km/h`;
+
+      const races = [
+        ['5K', 5],
+        ['10K', 10],
+        ['21,1K (Meia)', 21.0975],
+        ['42,2K (Maratona)', 42.195]
+      ];
+      $('raceProjections').innerHTML = races.map(([label, km]) => {
+        const totMin = decPace * km;
+        const h = Math.floor(totMin / 60);
+        const m = Math.round(totMin % 60);
+        const fmt = h > 0 ? `${h}h${String(m).padStart(2, '0')}m` : `${Math.round(totMin)} min`;
+        return `<div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 flex justify-between">
+          <span class="font-bold text-slate-700">${label}</span>
+          <span class="font-extrabold text-blue-700">${fmt}</span>
+        </div>`;
+      }).join('');
+    }
 
     function save() { localStorage.setItem(RUN_KEY, JSON.stringify(data)); }
 
@@ -284,13 +527,30 @@
       if (dist <= 0 || time <= 0) return;
       const elev = Number($('rElev').value) || 0;
       const pain = Math.min(10, Math.max(0, Number($('rPain').value) || 0));
+      const rpe = Math.min(10, Math.max(1, Number($('rRpe').value) || 5));
+      const decPace = time / dist;
+      const speedKmh = +(60 / decPace).toFixed(1);
       const kcal = estimateKcal(dist, time, elev, data.profile.weight);
+
+      const repsCount = Number($('rRepsCount').value) || 0;
+      const repDistM = Number($('rRepDistM').value) || 0;
+      const repPace = $('rRepPace').value.trim();
+      const repSpeed = Number($('rRepSpeed').value) || (paceToSpeed(repPace) || 0);
+      const restDesc = $('rRestDesc').value.trim();
+      const notes = $('rNotes').value.trim();
+
       data.runs.unshift({
         id: Date.now() + '_' + Math.random().toString(36).slice(2, 6),
         date: $('rDate').value,
         slot: $('rSlot').value,
-        dist, time, elev, pain, kcal,
-        pace: +(time / dist).toFixed(2)
+        surface: $('rSurface').value,
+        dist, time, elev, pain, rpe, kcal,
+        paceStr: decimalMinToPace(decPace),
+        speedKmh,
+        interval: (repsCount || repDistM || repPace || repSpeed || restDesc)
+          ? { repsCount, repDistM, repPace: repPace || speedToPace(repSpeed), repSpeed, restDesc }
+          : null,
+        notes
       });
       data.profile.kneePain = pain;
       save();
@@ -317,13 +577,13 @@
       if (maxPain >= 3) {
         p.targetKm = Math.max(10, Math.round(km7 * 0.75 || p.targetKm * 0.8));
         p.longKm = Math.max(6, Math.round(p.longKm * 0.8));
-        p.lastAdjustment = `Proteção do platô tibial (dor ${maxPain}/10): volume reduzido e foco em Z2/mobilidade.`;
+        p.lastAdjustment = `Proteção do platô tibial (dor ${maxPain}/10): volume reduzido e foco em Z2.`;
       } else if (isDeload) {
         p.targetKm = Math.max(12, Math.round(p.targetKm * 0.75));
         p.longKm = Math.max(7, Math.round(p.longKm * 0.8));
-        p.lastAdjustment = `Semana de descarga (deload S${p.week}): consolidação óssea e supercompensação.`;
+        p.lastAdjustment = `Semana de descarga (deload S${p.week}): consolidação óssea.`;
       } else if (km7 < p.targetKm * 0.55) {
-        p.lastAdjustment = `Aderência baixa (${km7.toFixed(1)}/${p.targetKm} km): alvo mantido sem salto para evitar lesão.`;
+        p.lastAdjustment = `Aderência baixa (${km7.toFixed(1)}/${p.targetKm} km): alvo mantido sem salto.`;
       } else {
         const cap = p.horizonMonths <= 6 ? 1.12 : 1.09;
         p.targetKm = Math.min(42, Math.round(p.targetKm * cap));
@@ -336,14 +596,10 @@
       alert('↻ Próxima semana reprojetada:\n' + p.lastAdjustment);
     }
 
-    function setGuide(key) {
-      activeGuide = key;
-      renderGuide();
-    }
+    function setGuide(key) { activeGuide = key; renderGuide(); }
 
     function renderGuide() {
-      const tabs = $('guideTabs');
-      tabs.innerHTML = Object.entries(SESSION_GUIDES).map(([key, g]) => `
+      $('guideTabs').innerHTML = Object.entries(SESSION_GUIDES).map(([key, g]) => `
         <button type="button" onclick="setGuide('${key}')"
           class="px-3 py-1.5 rounded-xl font-bold ${activeGuide === key ? 'pill-on' : 'pill-off'}">${g.label}</button>
       `).join('');
@@ -353,11 +609,11 @@
         <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
           <div>
             <div class="text-sm font-extrabold text-slate-900">${g.label} — ${g.subtitle}</div>
-            <div class="text-blue-700 font-bold mt-0.5">Velocidade / Esforço: ${g.pace}</div>
+            <div class="text-blue-700 font-bold mt-0.5">${g.pace}</div>
           </div>
           <div class="grid sm:grid-cols-3 gap-3">
             <div class="bg-white border border-slate-200 rounded-xl p-3">
-              <div class="font-bold text-slate-800 mb-1">Como organizar na rua</div>
+              <div class="font-bold text-slate-800 mb-1">Como organizar na rua / esteira</div>
               <p class="text-slate-600 leading-relaxed">${g.structure}</p>
               <p class="text-slate-600 leading-relaxed mt-1.5">${g.streetPlan}</p>
             </div>
@@ -380,25 +636,37 @@
 
     function render() {
       syncInputs();
+      toggleIntervalBox();
       const p = data.profile;
       const cutoff = Date.now() - 7 * 86400000;
       const recent = data.runs.filter(r => new Date(r.date + 'T12:00:00').getTime() >= cutoff);
       const km7 = recent.reduce((a, r) => a + r.dist, 0);
+      const time7 = recent.reduce((a, r) => a + r.time, 0);
       const kcal7 = recent.reduce((a, r) => a + r.kcal, 0);
 
       const slots = [
         { key: 'qua_z2', label: 'Qua • Base Z2', target: `${Math.max(4, Math.round(p.targetKm * 0.28))} km` },
-        { key: 'qui_prog', label: 'Qui • Ritmo/Prog', target: `${Math.max(4, Math.round(p.targetKm * 0.22))} km` },
+        { key: 'qui_prog', label: 'Qui • Ritmo / Tiros', target: `${Math.max(4, Math.round(p.targetKm * 0.22))} km` },
         { key: 'fds_long', label: 'FDS • Longão', target: `${p.longKm} km` },
       ];
 
       const doneKeys = new Set(recent.map(r => r.slot));
-      const doneCount = slots.filter(s => doneKeys.has(s.key)).length;
+      const doneCount = [
+        doneKeys.has('qua_z2'),
+        doneKeys.has('qui_prog') || doneKeys.has('tiros_int') || doneKeys.has('tempo_lim'),
+        doneKeys.has('fds_long')
+      ].filter(Boolean).length;
       const adh = Math.round((doneCount / slots.length) * 100);
 
       $('kpiAdherence').textContent = `${adh}%`;
-      $('kpiDoneCount').textContent = `${doneCount}/${slots.length} sessões`;
+      $('kpiDoneCount').textContent = `${doneCount}/3 sessões-chave`;
       $('kpiKm').textContent = `${km7.toFixed(1)} km`;
+      if (km7 > 0 && time7 > 0) {
+        const avgDec = time7 / km7;
+        $('kpiAvgSpeed').textContent = `${decimalMinToPace(avgDec)}/km • ${(60 / avgDec).toFixed(1)} km/h`;
+      } else {
+        $('kpiAvgSpeed').textContent = '--:--/km • --.- km/h';
+      }
       $('kpiWeekTarget').textContent = `Alvo: ${p.targetKm} km`;
       $('kpiKcal').textContent = `${kcal7.toLocaleString('pt-BR')} kcal`;
 
@@ -409,8 +677,10 @@
       $('phaseBadge').textContent = p.week % 4 === 0 ? `Deload • S${p.week}` : `Ciclo • S${p.week}`;
       $('coachNote').innerHTML = `<strong>Avaliação:</strong> ${p.lastAdjustment}`;
 
-      $('planChecklist').innerHTML = slots.map(s => {
-        const done = doneKeys.has(s.key);
+      $('planChecklist').innerHTML = slots.map((s, i) => {
+        const done = i === 0 ? doneKeys.has('qua_z2')
+          : i === 1 ? (doneKeys.has('qui_prog') || doneKeys.has('tiros_int') || doneKeys.has('tempo_lim'))
+          : doneKeys.has('fds_long');
         return `<div class="rounded-xl p-3 border ${done ? 'bg-blue-50 border-blue-200' : 'bg-slate-50 border-slate-200'}">
           <div class="font-bold text-slate-900">${s.label}</div>
           <div class="text-slate-600 mt-0.5">Meta: ${s.target}</div>
@@ -420,29 +690,38 @@
         </div>`;
       }).join('');
 
-      $('runHistory').innerHTML = data.runs.slice(0, 20).map((r, idx) => `
-        <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
-          <div>
-            <strong>${r.date}</strong> • ${r.slot} • ${r.dist} km (${r.pace} min/km)
-            <span class="text-slate-500">• Joelho ${r.pain || 0}/10</span>
+      $('runHistory').innerHTML = data.runs.slice(0, 20).map((r, idx) => {
+        const paceFmt = r.paceStr || decimalMinToPace(r.time / r.dist);
+        const speedFmt = r.speedKmh || (60 / (r.time / r.dist)).toFixed(1);
+        const iv = r.interval
+          ? `<div class="text-[11px] text-blue-800 mt-0.5">⚡ ${r.interval.repsCount || ''}×${r.interval.repDistM || ''}m @ ${r.interval.repPace || '--:--'}/km (${r.interval.repSpeed || '--'} km/h) • Pausa: ${r.interval.restDesc || '-'}</div>`
+          : '';
+        const notes = r.notes ? `<div class="text-[11px] text-slate-600 mt-0.5">📝 ${r.notes}</div>` : '';
+
+        return `<div class="flex items-start justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5">
+          <div class="min-w-0">
+            <div><strong>${r.date}</strong> • <span class="font-bold text-slate-900">${SLOT_LABELS[r.slot] || r.slot}</span> • ${r.surface || 'Rua'}</div>
+            <div class="text-slate-700 mt-0.5">${r.dist} km em ${r.time} min • <strong>${paceFmt}/km</strong> (${speedFmt} km/h) • Joelho ${r.pain || 0}/10 • PSE ${r.rpe || '-'}/10</div>
+            ${iv}${notes}
           </div>
-          <div class="flex items-center gap-2 shrink-0">
+          <div class="flex flex-col items-end gap-1.5 shrink-0">
             <span class="font-bold text-blue-700">${r.kcal} kcal</span>
             <button type="button" onclick="deleteRun(${idx})" class="text-rose-600 hover:text-rose-800 font-bold px-2 py-1 rounded-lg bg-rose-50 border border-rose-200">
               Excluir
             </button>
           </div>
-        </div>
-      `).join('') || '<p class="text-slate-400">Nenhuma corrida registrada ainda.</p>';
-
-      renderGuide();
+        </div>`;
+      }).join('') || '<p class="text-slate-400">Nenhuma corrida registrada ainda.</p>';
     }
 
     function copyCoachBrief() {
       const strength = JSON.parse(localStorage.getItem(STRENGTH_KEY) || '{}');
       const sCount = (strength.history || []).length;
       const p = data.profile;
-      const recent = data.runs.slice(0, 6).map(r => `${r.date} ${r.slot} ${r.dist}km @${r.pace} dor:${r.pain || 0}`).join(' | ');
+      const recent = data.runs.slice(0, 6).map(r => {
+        const iv = r.interval ? ` [${r.interval.repsCount}x${r.interval.repDistM}m @${r.interval.repPace}/km ${r.interval.repSpeed}km/h pausa:${r.interval.restDesc}]` : '';
+        return `${r.date} ${SLOT_LABELS[r.slot] || r.slot} ${r.dist}km @${r.paceStr || '--:--'}/km (${r.speedKmh || '--'}km/h) dor:${r.pain || 0}${iv}${r.notes ? ' obs:' + r.notes : ''}`;
+      }).join(' | ');
       const txt = [
         `Brief Corrida 21K - Semana ${p.week} (horizonte ${p.horizonMonths}m)`,
         `Peso: ${p.weight}kg | Alvo: ${p.targetKm}km | Longão: ${p.longKm}km | Joelho: ${p.kneePain}/10`,
