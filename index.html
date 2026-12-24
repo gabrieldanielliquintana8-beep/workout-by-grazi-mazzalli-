@@ -3,377 +3,218 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0b0f19" />
-  <meta name="description" content="Plano de treino de hipertrofia e força de Gabriel Danielli Quintana." />
-  <title>Plano de Treino - Gabriel Danielli Quintana</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='.9em' font-size='52'%3E💪%3C/text%3E%3C/svg%3E" />
+  <title>Treino Rápido — Gabriel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    body { background-color: #0b0f19; color: #f1f5f9; font-family: system-ui, -apple-system, sans-serif; }
-    * { box-sizing: border-box; }
-    button, input { font: inherit; }
-    button { border: 0; cursor: pointer; }
-    input { outline: none; }
-    input:focus { border-color: #3b82f6; box-shadow: 0 0 0 2px rgba(59,130,246,.18); }
-    nav { scrollbar-width: none; }
-    nav::-webkit-scrollbar { display: none; }
-    .hidden { display: none !important; }
-    .block { display: block; }
-    .flex { display: flex; }
-    .grid { display: grid; }
-    .flex-1 { flex: 1 1 0%; }
-    .flex-col { flex-direction: column; }
-    .flex-wrap { flex-wrap: wrap; }
-    .items-center { align-items: center; }
-    .items-start { align-items: flex-start; }
-    .justify-between { justify-content: space-between; }
-    .justify-center { justify-content: center; }
-    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .grid-cols-7 { grid-template-columns: repeat(7, minmax(0, 1fr)); }
-    .min-h-screen { min-height: 100vh; }
-    .w-full { width: 100%; }
-    .w-12 { width: 3rem; }
-    .w-4 { width: 1rem; }
-    .h-4 { height: 1rem; }
-    .max-w-3xl { max-width: 48rem; }
-    .mx-auto { margin-left: auto; margin-right: auto; }
-    .mt-3 { margin-top: .75rem; }
-    .mt-4 { margin-top: 1rem; }
-    .mt-6 { margin-top: 1.5rem; }
-    .mb-0\.5 { margin-bottom: .125rem; }
-    .mb-1 { margin-bottom: .25rem; }
-    .mb-2 { margin-bottom: .5rem; }
-    .mb-2\.5 { margin-bottom: .625rem; }
-    .mb-3 { margin-bottom: .75rem; }
-    .mb-4 { margin-bottom: 1rem; }
-    .px-2 { padding-left: .5rem; padding-right: .5rem; }
-    .px-2\.5 { padding-left: .625rem; padding-right: .625rem; }
-    .px-3 { padding-left: .75rem; padding-right: .75rem; }
-    .px-4 { padding-left: 1rem; padding-right: 1rem; }
-    .py-0\.5 { padding-top: .125rem; padding-bottom: .125rem; }
-    .py-1 { padding-top: .25rem; padding-bottom: .25rem; }
-    .py-1\.5 { padding-top: .375rem; padding-bottom: .375rem; }
-    .py-2 { padding-top: .5rem; padding-bottom: .5rem; }
-    .py-2\.5 { padding-top: .625rem; padding-bottom: .625rem; }
-    .py-3 { padding-top: .75rem; padding-bottom: .75rem; }
-    .py-3\.5 { padding-top: .875rem; padding-bottom: .875rem; }
-    .p-2\.5 { padding: .625rem; }
-    .p-3 { padding: .75rem; }
-    .p-3\.5 { padding: .875rem; }
-    .p-4 { padding: 1rem; }
-    .pt-4 { padding-top: 1rem; }
-    .pb-2 { padding-bottom: .5rem; }
-    .pb-3 { padding-bottom: .75rem; }
-    .pb-28 { padding-bottom: 7rem; }
-    .gap-1 { gap: .25rem; }
-    .gap-1\.5 { gap: .375rem; }
-    .gap-2 { gap: .5rem; }
-    .gap-3 { gap: .75rem; }
-    .space-y-2 > * + * { margin-top: .5rem; }
-    .space-y-3 > * + * { margin-top: .75rem; }
-    .space-y-4 > * + * { margin-top: 1rem; }
-    .overflow-x-auto { overflow-x: auto; }
-    .fixed { position: fixed; }
-    .sticky { position: sticky; }
-    .inset-x-0 { left: 0; right: 0; }
-    .bottom-0 { bottom: 0; }
-    .top-0 { top: 0; }
-    .z-30 { z-index: 30; }
-    .z-40 { z-index: 40; }
-    .border { border-width: 1px; border-style: solid; }
-    .border-b { border-bottom-width: 1px; border-bottom-style: solid; }
-    .border-t { border-top-width: 1px; border-top-style: solid; }
-    .border-slate-700 { border-color: #334155; }
-    .border-slate-800 { border-color: #1e293b; }
-    .border-emerald-500\/70 { border-color: rgba(16,185,129,.7); }
-    .rounded { border-radius: .25rem; }
-    .rounded-lg { border-radius: .5rem; }
-    .rounded-xl { border-radius: .75rem; }
-    .rounded-full { border-radius: 9999px; }
-    .aspect-square { aspect-ratio: 1; }
-    .backdrop-blur { backdrop-filter: blur(8px); }
-    .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0,0,0,.25); }
-    .bg-slate-800 { background-color: #1e293b; }
-    .bg-slate-800\/60 { background-color: rgba(30,41,59,.6); }
-    .bg-slate-800\/70 { background-color: rgba(30,41,59,.7); }
-    .bg-slate-700 { background-color: #334155; }
-    .bg-slate-900 { background-color: #0f172a; }
-    .bg-slate-900\/90 { background-color: rgba(15,23,42,.9); }
-    .bg-slate-900\/95 { background-color: rgba(15,23,42,.95); }
-    .bg-blue-600 { background-color: #2563eb; }
-    .bg-emerald-600 { background-color: #059669; }
-    .bg-emerald-500\/20 { background-color: rgba(16,185,129,.2); }
-    .text-white { color: #fff; }
-    .text-slate-200 { color: #e2e8f0; }
-    .text-slate-300 { color: #cbd5e1; }
-    .text-slate-400 { color: #94a3b8; }
-    .text-slate-500 { color: #64748b; }
-    .text-blue-400 { color: #60a5fa; }
-    .text-emerald-400 { color: #34d399; }
-    .text-amber-400 { color: #fbbf24; }
-    .text-rose-400 { color: #fb7185; }
-    .text-xs { font-size: .75rem; line-height: 1rem; }
-    .text-sm { font-size: .875rem; line-height: 1.25rem; }
-    .text-base { font-size: 1rem; line-height: 1.5rem; }
-    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
-    .text-\[10px\] { font-size: 10px; }
-    .text-\[11px\] { font-size: 11px; }
-    .font-bold { font-weight: 700; }
-    .font-semibold { font-weight: 600; }
-    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .leading-tight { line-height: 1.25; }
-    .text-center { text-align: center; }
-    .text-right { text-align: right; }
-    .capitalize { text-transform: capitalize; }
-    .whitespace-nowrap { white-space: nowrap; }
-    .line-through { text-decoration: line-through; }
-    .cursor-pointer { cursor: pointer; }
-    .accent-emerald-500 { accent-color: #10b981; }
-    .transition { transition: all .15s ease; }
-    .hover\:bg-blue-500:hover { background-color: #3b82f6; }
-    .hover\:bg-emerald-500:hover { background-color: #10b981; }
-    .hover\:bg-slate-600:hover { background-color: #475569; }
-    .hover\:text-rose-300:hover { color: #fda4af; }
-    .active\:scale-\[0\.99\]:active { transform: scale(.99); }
-    @media (min-width: 640px) {
-      .sm\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
-      .sm\:text-sm { font-size: .875rem; line-height: 1.25rem; }
+    :root {
+      --bg: #111622;
+      --card: #182032;
+      --card-2: #202b42;
+      --border: #2c3a57;
+      --text: #eef2f7;
+      --muted: #9fb0c9;
+      --accent: #34d399;
+      --accent-2: #60a5fa;
+      --warn: #fbbf24;
     }
-    .tab-active { background: #3b82f6; color: #fff; }
-    .tab-inactive { background: #1e293b; color: #94a3b8; }
-    input[type="number"]::-webkit-inner-spin-button,
-    input[type="number"]::-webkit-outer-spin-button { opacity: 1; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .surface { background: var(--card); border: 1px solid var(--border); }
+    .surface-2 { background: var(--card-2); border: 1px solid var(--border); }
+    .tab-on { background: var(--accent); color: #06281e; font-weight: 800; }
+    .tab-off { background: var(--card-2); color: var(--muted); font-weight: 600; }
   </style>
 </head>
 <body class="min-h-screen pb-28">
-  <!-- Header -->
-  <header class="bg-slate-900/90 backdrop-blur border-b border-slate-800 sticky top-0 z-30">
-    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+  <header class="sticky top-0 z-30 bg-[#111622]/95 backdrop-blur border-b border-[#2c3a57]">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
       <div>
-        <h1 class="text-base sm:text-lg font-bold text-white leading-tight">💪 PLANO DE TREINO</h1>
-        <p class="text-xs text-slate-400">Gabriel Danielli Quintana • Hipertrofia & Força</p>
+        <h1 class="text-base sm:text-lg font-extrabold tracking-tight">💪 Treino Rápido</h1>
+        <p class="text-xs text-[#9fb0c9]">Gabriel • Hipertrofia & Força (1-toque)</p>
       </div>
       <div class="text-right">
-        <span id="headerVolume" class="text-xs font-semibold text-blue-400 block">Volume: 0 kg</span>
-        <span class="text-[11px] text-slate-400">Progressão: 2 treinos</span>
+        <div id="headerVolume" class="text-xs font-bold text-emerald-300">Vol: 0 kg</div>
+        <div id="headerDone" class="text-[11px] text-[#9fb0c9]">0/0 séries</div>
       </div>
     </div>
-
-    <!-- Navegação Principal -->
-    <nav class="max-w-3xl mx-auto px-4 pb-2 flex gap-2 overflow-x-auto">
-      <button onclick="switchTab('treino')" id="nav-treino" class="tab-active text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-lg whitespace-nowrap">🏋️ Treino</button>
-      <button onclick="switchTab('calendario')" id="nav-calendario" class="tab-inactive text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-lg whitespace-nowrap">📅 Calendário</button>
-      <button onclick="switchTab('evolucao')" id="nav-evolucao" class="tab-inactive text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-lg whitespace-nowrap">📈 Evolução & 1RM</button>
-      <button onclick="switchTab('ferramentas')" id="nav-ferramentas" class="tab-inactive text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-lg whitespace-nowrap">🛠️ Ferramentas</button>
+    <nav class="max-w-3xl mx-auto px-4 pb-2.5 flex gap-2 overflow-x-auto">
+      <button id="nav-treino" onclick="switchTab('treino')" class="tab-on text-xs sm:text-sm px-3.5 py-1.5 rounded-full whitespace-nowrap">Hoje</button>
+      <button id="nav-calendario" onclick="switchTab('calendario')" class="tab-off text-xs sm:text-sm px-3.5 py-1.5 rounded-full whitespace-nowrap">Calendário</button>
+      <button id="nav-evolucao" onclick="switchTab('evolucao')" class="tab-off text-xs sm:text-sm px-3.5 py-1.5 rounded-full whitespace-nowrap">1RM & Insights</button>
+      <button id="nav-ferramentas" onclick="switchTab('ferramentas')" class="tab-off text-xs sm:text-sm px-3.5 py-1.5 rounded-full whitespace-nowrap">Sync & Tools</button>
     </nav>
   </header>
 
   <main class="max-w-3xl mx-auto px-4 pt-4">
-    <!-- ABA 1: TREINO DO DIA -->
     <section id="tab-treino">
-      <div class="flex gap-2 overflow-x-auto pb-3" id="dayButtons"></div>
-
-      <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 mb-4 text-xs text-slate-300">
-        <strong class="text-amber-400">Objetivo:</strong> Progressão de carga! Aumentar o peso quando bater as reps máximas em todas as séries por <strong>2 treinos seguidos</strong>.
+      <div id="dayButtons" class="flex gap-2 overflow-x-auto pb-3"></div>
+      <div class="surface rounded-2xl p-3 mb-4 flex items-center justify-between gap-2 text-xs">
+        <span class="text-[#cbd5e1]">Regra: <strong class="text-amber-300">2 treinos</strong> no topo das reps = subir carga.</span>
+        <button onclick="copySummaryForAI()" class="surface-2 text-sky-300 font-bold px-3 py-1.5 rounded-xl shrink-0">📋 Copiar p/ IA</button>
       </div>
-
       <div id="workoutContainer" class="space-y-3"></div>
-
-      <div id="finishSection" class="mt-6">
-        <button onclick="finishWorkout()" class="w-full bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] transition text-white font-bold py-3.5 rounded-xl shadow-lg">
-          ✅ Finalizar Treino e Salvar no Histórico
+      <div id="finishSection" class="mt-5">
+        <button onclick="finishWorkout()" class="w-full bg-emerald-400 hover:bg-emerald-300 text-[#06281e] font-extrabold py-3.5 rounded-2xl shadow-lg">
+          ✅ Concluir Treino e Registrar
         </button>
       </div>
     </section>
 
-    <!-- ABA 2: CALENDÁRIO -->
-    <section id="tab-calendario" class="hidden">
-      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
-        <div class="flex items-center justify-between mb-4">
-          <button onclick="changeMonth(-1)" class="px-3 py-1 bg-slate-800 rounded-lg text-sm">◀</button>
-          <h2 id="calTitle" class="font-bold text-base capitalize"></h2>
-          <button onclick="changeMonth(1)" class="px-3 py-1 bg-slate-800 rounded-lg text-sm">▶</button>
+    <section id="tab-calendario" class="hidden space-y-4">
+      <div class="surface rounded-2xl p-4">
+        <div class="flex items-center justify-between mb-3">
+          <button onclick="changeMonth(-1)" class="surface-2 px-3 py-1.5 rounded-xl text-sm">◀</button>
+          <h2 id="calTitle" class="font-bold capitalize"></h2>
+          <button onclick="changeMonth(1)" class="surface-2 px-3 py-1.5 rounded-xl text-sm">▶</button>
         </div>
-        <div class="grid grid-cols-7 gap-1 text-center text-xs text-slate-400 mb-2">
-          <div>Dom</div><div>Seg</div><div>Ter</div><div>Qua</div><div>Qui</div><div>Sex</div><div>Sáb</div>
+        <div class="grid grid-cols-7 gap-1 text-center text-xs text-[#9fb0c9] mb-2">
+          <div>D</div><div>S</div><div>T</div><div>Q</div><div>Q</div><div>S</div><div>S</div>
         </div>
-        <div id="calGrid" class="grid grid-cols-7 gap-1"></div>
+        <div id="calGrid" class="grid grid-cols-7 gap-1.5"></div>
       </div>
-
-      <div class="mt-4 bg-slate-900 border border-slate-800 rounded-xl p-4">
-        <h3 class="font-bold text-sm mb-2">Histórico de Treinos</h3>
-        <div id="historyList" class="space-y-2 text-xs text-slate-300"></div>
+      <div class="surface rounded-2xl p-4">
+        <h3 class="font-bold text-sm mb-2">Últimos treinos</h3>
+        <div id="historyList" class="space-y-2 text-xs"></div>
       </div>
     </section>
 
-    <!-- ABA 3: EVOLUÇÃO & 1RM -->
     <section id="tab-evolucao" class="hidden space-y-4">
-      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
-        <h2 class="font-bold text-sm mb-2">Estimativa de 1RM (Fórmula de Epley)</h2>
-        <p class="text-xs text-slate-400 mb-3">Calculada automaticamente com base na maior carga e repetições registradas em cada exercício.</p>
+      <div class="surface rounded-2xl p-4">
+        <h2 class="font-bold text-sm mb-2">Comparativo vs. treino anterior</h2>
+        <div id="insightsBox" class="space-y-2 text-xs text-[#cbd5e1]"></div>
+      </div>
+      <div class="surface rounded-2xl p-4">
+        <h2 class="font-bold text-sm mb-2">Estimativa de 1RM (Epley)</h2>
         <div id="rmList" class="space-y-2"></div>
       </div>
     </section>
 
-    <!-- ABA 4: FERRAMENTAS -->
     <section id="tab-ferramentas" class="hidden space-y-4">
-      <!-- Calculadora de Anilhas -->
-      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
-        <h2 class="font-bold text-sm mb-3">⚖️ Calculadora de Anilhas (por lado)</h2>
-        <div class="grid grid-cols-2 gap-3 mb-3">
+      <div class="surface rounded-2xl p-4">
+        <h2 class="font-bold text-sm mb-3">⚖️ Anilhas por lado</h2>
+        <div class="grid grid-cols-2 gap-3 mb-2">
           <div>
-            <label class="text-xs text-slate-400 block mb-1">Peso Total (kg)</label>
-            <input id="calcTotal" type="number" value="60" oninput="calcPlates()" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white" />
+            <label class="text-xs text-[#9fb0c9] block mb-1">Total (kg)</label>
+            <input id="calcTotal" type="number" value="60" oninput="calcPlates()" class="w-full surface-2 rounded-xl px-3 py-2 text-sm" />
           </div>
           <div>
-            <label class="text-xs text-slate-400 block mb-1">Peso da Barra (kg)</label>
-            <input id="calcBar" type="number" value="20" oninput="calcPlates()" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white" />
+            <label class="text-xs text-[#9fb0c9] block mb-1">Barra (kg)</label>
+            <input id="calcBar" type="number" value="20" oninput="calcPlates()" class="w-full surface-2 rounded-xl px-3 py-2 text-sm" />
           </div>
         </div>
-        <div id="plateResult" class="text-sm text-emerald-400 font-semibold"></div>
+        <div id="plateResult" class="text-sm font-bold text-emerald-300"></div>
       </div>
 
-      <!-- Backup JSON -->
-      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
-        <h2 class="font-bold text-sm mb-2">💾 Backup & Sincronização (JSON)</h2>
-        <p class="text-xs text-slate-400 mb-3">Os dados ficam salvos neste navegador. Use os botões abaixo para transferir suas cargas entre celular e PC.</p>
-        <div class="flex flex-wrap gap-2">
-          <button onclick="exportData()" class="flex-1 bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold py-2.5 px-4 rounded-lg">📤 Exportar JSON</button>
-          <label class="flex-1 bg-slate-700 hover:bg-slate-600 text-white text-sm font-semibold py-2.5 px-4 rounded-lg text-center cursor-pointer">
-            📥 Importar JSON
-            <input type="file" accept=".json" onchange="importData(event)" class="hidden" />
+      <div class="surface rounded-2xl p-4 space-y-3">
+        <h2 class="font-bold text-sm">💾 Backup & Colar JSON</h2>
+        <div class="flex gap-2">
+          <button onclick="exportData()" class="flex-1 bg-sky-400 text-[#071a2f] font-bold py-2.5 rounded-xl text-sm">Baixar JSON</button>
+          <label class="flex-1 surface-2 font-bold py-2.5 rounded-xl text-sm text-center cursor-pointer">
+            Arquivo JSON
+            <input type="file" accept=".json" onchange="importFile(event)" class="hidden" />
           </label>
         </div>
-        <button onclick="resetAllData()" class="mt-3 w-full text-xs text-rose-400 hover:text-rose-300 py-2">Apagar todos os dados locais</button>
+        <textarea id="jsonPaste" rows="4" placeholder="Cole aqui um JSON atualizado para aplicar no treino..." class="w-full surface-2 rounded-xl p-2.5 text-xs"></textarea>
+        <button onclick="applyPastedJson()" class="w-full bg-emerald-400 text-[#06281e] font-extrabold py-2.5 rounded-xl text-sm">Aplicar JSON colado</button>
+        <button onclick="resetAllData()" class="w-full text-xs text-rose-300 py-1">Limpar dados locais</button>
       </div>
     </section>
   </main>
 
-  <!-- Cronômetro de Descanso Flutuante -->
-  <div class="fixed bottom-0 inset-x-0 bg-slate-900/95 border-t border-slate-800 px-4 py-2.5 z-40">
+  <div class="fixed bottom-0 inset-x-0 bg-[#111622]/95 border-t border-[#2c3a57] px-4 py-2.5 z-40">
     <div class="max-w-3xl mx-auto flex items-center justify-between gap-2">
       <div class="flex items-center gap-2">
-        <span class="text-xs text-slate-400">⏱️</span>
-        <span id="timerDisplay" class="font-mono text-lg font-bold text-white">01:30</span>
+        <span class="text-sm">⏱️</span>
+        <span id="timerDisplay" class="font-mono text-lg font-extrabold text-emerald-300">01:30</span>
       </div>
       <div class="flex items-center gap-1.5">
-        <button onclick="setTimer(60)" class="text-xs bg-slate-800 px-2 py-1 rounded">60s</button>
-        <button onclick="setTimer(90)" class="text-xs bg-slate-800 px-2 py-1 rounded">90s</button>
-        <button onclick="setTimer(120)" class="text-xs bg-slate-800 px-2 py-1 rounded">120s</button>
-        <button onclick="toggleTimer()" id="timerBtn" class="text-xs font-bold bg-blue-600 text-white px-3 py-1.5 rounded-lg">Iniciar</button>
-        <button onclick="resetTimer()" class="text-xs bg-slate-700 text-white px-2.5 py-1.5 rounded-lg">↺</button>
+        <button onclick="setTimer(75)" class="surface-2 text-xs px-2.5 py-1.5 rounded-xl">75s</button>
+        <button onclick="setTimer(120)" class="surface-2 text-xs px-2.5 py-1.5 rounded-xl">120s</button>
+        <button onclick="toggleTimer()" id="timerBtn" class="bg-emerald-400 text-[#06281e] text-xs font-extrabold px-3.5 py-1.5 rounded-xl">Iniciar</button>
+        <button onclick="resetTimer()" class="surface-2 text-xs px-2.5 py-1.5 rounded-xl">↺</button>
       </div>
     </div>
   </div>
 
   <script>
     const WORKOUT_PLAN = {
-      seg: {
-        label: 'SEG: UPPER A',
-        title: 'UPPER A (Força)',
-        exercises: [
-          { id: 'supino_reto', name: '🏋️‍♂️ Supino Reto (Barra)', sets: 4, min: 6, max: 8 },
-          { id: 'remada_curvada', name: '🚣‍♂️ Remada Curvada (Barra)', sets: 4, min: 8, max: 10 },
-          { id: 'desenv_militar', name: '🏋️‍♂️ Desenvolvimento Militar (Barra)', sets: 3, min: 8, max: 10 },
-          { id: 'puxada_supinada', name: '👊 Puxada Supinada', sets: 3, min: 10, max: 12 },
-          { id: 'supino_incl_a', name: '🏋️‍♂️ Supino Inclinado (Halt - cada)', sets: 3, min: 10, max: 12 },
-          { id: 'rosca_direta', name: '💪 Rosca Direta (Barra)', sets: 3, min: 10, max: 12 },
-          { id: 'triceps_testa', name: '🔥 Tríceps Testa', sets: 3, min: 10, max: 12 },
-        ]
-      },
-      ter: {
-        label: 'TER: LOWER A',
-        title: 'LOWER A (Força/Quadríceps)',
-        exercises: [
-          { id: 'agachamento_livre', name: '🦵 Agachamento Livre', sets: 4, min: 6, max: 8 },
-          { id: 'terra', name: '⚡ Terra', sets: 3, min: 5, max: 8 },
-          { id: 'leg_press', name: '🏋️‍♂️ Leg Press', sets: 3, min: 10, max: 12 },
-          { id: 'cadeira_extensora', name: '🔴 Cadeira Extensora', sets: 3, min: 12, max: 15 },
-          { id: 'panturrilha_sentado', name: '👣 Panturrilha Sentado', sets: 4, min: 15, max: 20 },
-          { id: 'abdominal_supra', name: '✅ Abdominal Supra', sets: 3, min: 15, max: 20 },
-        ]
-      },
-      qua: {
-        label: 'QUA: DESCANSO',
-        title: 'DESCANSO (Mobilidade/Alongamento)',
-        rest: true,
-        checklist: [
-          'Mobilidade de ombros (2x10)',
-          'Alongamento de peitoral e dorsais (30s cada)',
-          'Mobilidade de quadril (90/90 - 1 min cada)',
-          'Alongamento de posteriores e panturrilha',
-          'Caminhada leve / hidratação'
-        ]
-      },
-      qui: {
-        label: 'QUI: UPPER B',
-        title: 'UPPER B (Hipertrofia)',
-        exercises: [
-          { id: 'supino_incl_b', name: '🏋️‍♂️ Supino Inclinado (Halt - cada)', sets: 4, min: 10, max: 12 },
-          { id: 'barra_fixa', name: '🙌 Barra Fixa (Até Falha)', sets: 4, min: 1, max: 15, note: 'Peso/Assist' },
-          { id: 'desenv_arnold', name: '🏋️‍♂️ Desenvolvimento Arnold (cada)', sets: 3, min: 12, max: 15 },
-          { id: 'remada_unilateral', name: '🚣‍♂️ Remada Unilateral (cada)', sets: 3, min: 10, max: 12 },
-          { id: 'elevacao_lateral', name: '✈️ Elevação Lateral (cada)', sets: 3, min: 12, max: 15 },
-          { id: 'rosca_martelo', name: '🔨 Rosca Martelo (cada)', sets: 3, min: 12, max: 15 },
-          { id: 'triceps_corda', name: '🚿 Tríceps Corda', sets: 3, min: 12, max: 15 },
-        ]
-      },
-      sex: {
-        label: 'SEX: LOWER B',
-        title: 'LOWER B (Hipertrofia/Posterior)',
-        exercises: [
-          { id: 'hip_thrust', name: '🍑 Hip Thrust (Barra)', sets: 4, min: 10, max: 12 },
-          { id: 'agachamento_bulgaro', name: '🦵 Agachamento Búlgaro (cada)', sets: 3, min: 10, max: 12 },
-          { id: 'mesa_flexora', name: '🔴 Mesa Flexora', sets: 3, min: 12, max: 15 },
-          { id: 'stiff', name: '⚡ Stiff (Barra)', sets: 3, min: 10, max: 12 },
-          { id: 'cadeira_adutora', name: '👊 Cadeira Adutora', sets: 3, min: 15, max: 20 },
-          { id: 'elevacao_pelvica_solo', name: '✅ Elevação Pélvica (Solo)', sets: 3, min: 15, max: 20 },
-        ]
-      }
+      seg: { label: 'SEG A', title: 'UPPER A (Força)', restSec: 120, exercises: [
+        { id: 'supino_reto', name: 'Supino Reto (Barra)', sets: 4, min: 6, max: 8 },
+        { id: 'remada_curvada', name: 'Remada Curvada (Barra)', sets: 4, min: 8, max: 10 },
+        { id: 'desenv_militar', name: 'Desenvolvimento Militar', sets: 3, min: 8, max: 10 },
+        { id: 'puxada_supinada', name: 'Puxada Supinada', sets: 3, min: 10, max: 12 },
+        { id: 'supino_incl_a', name: 'Supino Inclinado (Halt)', sets: 3, min: 10, max: 12, unit: 'cada' },
+        { id: 'rosca_direta', name: 'Rosca Direta (Barra)', sets: 3, min: 10, max: 12 },
+        { id: 'triceps_testa', name: 'Tríceps Testa', sets: 3, min: 10, max: 12 },
+      ]},
+      ter: { label: 'TER A', title: 'LOWER A (Força/Quad)', restSec: 150, exercises: [
+        { id: 'agachamento_livre', name: 'Agachamento Livre', sets: 4, min: 6, max: 8 },
+        { id: 'terra', name: 'Levantamento Terra', sets: 3, min: 5, max: 8 },
+        { id: 'leg_press', name: 'Leg Press', sets: 3, min: 10, max: 12 },
+        { id: 'cadeira_extensora', name: 'Cadeira Extensora', sets: 3, min: 12, max: 15 },
+        { id: 'panturrilha_sentado', name: 'Panturrilha Sentado', sets: 4, min: 15, max: 20 },
+        { id: 'abdominal_supra', name: 'Abdominal Supra', sets: 3, min: 15, max: 20 },
+      ]},
+      qua: { label: 'QUA', title: 'DESCANSO / MOBILIDADE', rest: true, checklist: [
+        'Mobilidade de ombros (2x10)',
+        'Alongamento de peitoral e dorsais (30s)',
+        'Quadril 90/90 (1 min cada)',
+        'Posteriores e panturrilha',
+        'Caminhada leve e água'
+      ]},
+      qui: { label: 'QUI B', title: 'UPPER B (Hipertrofia)', restSec: 90, exercises: [
+        { id: 'supino_incl_b', name: 'Supino Inclinado (Halt)', sets: 4, min: 10, max: 12, unit: 'cada' },
+        { id: 'barra_fixa', name: 'Barra Fixa (Falha)', sets: 4, min: 1, max: 15, unit: 'assist' },
+        { id: 'desenv_arnold', name: 'Desenvolvimento Arnold', sets: 3, min: 12, max: 15, unit: 'cada' },
+        { id: 'remada_unilateral', name: 'Remada Unilateral', sets: 3, min: 10, max: 12, unit: 'cada' },
+        { id: 'elevacao_lateral', name: 'Elevação Lateral', sets: 3, min: 12, max: 15, unit: 'cada' },
+        { id: 'rosca_martelo', name: 'Rosca Martelo', sets: 3, min: 12, max: 15, unit: 'cada' },
+        { id: 'triceps_corda', name: 'Tríceps Corda', sets: 3, min: 12, max: 15 },
+      ]},
+      sex: { label: 'SEX B', title: 'LOWER B (Posterior)', restSec: 120, exercises: [
+        { id: 'hip_thrust', name: 'Hip Thrust (Barra)', sets: 4, min: 10, max: 12 },
+        { id: 'agachamento_bulgaro', name: 'Agachamento Búlgaro', sets: 3, min: 10, max: 12, unit: 'cada' },
+        { id: 'mesa_flexora', name: 'Mesa Flexora', sets: 3, min: 12, max: 15 },
+        { id: 'stiff', name: 'Stiff (Barra)', sets: 3, min: 10, max: 12 },
+        { id: 'cadeira_adutora', name: 'Cadeira Adutora', sets: 3, min: 15, max: 20 },
+        { id: 'elevacao_pelvica_solo', name: 'Elevação Pélvica (Solo)', sets: 3, min: 15, max: 20 },
+      ]}
     };
 
-    const STORAGE_KEY = 'plano_treino_gabriel_v1';
-    let state = { exercises: {}, history: [], mobility: {} };
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-      if (saved && typeof saved === 'object') {
-        state.exercises = saved.exercises && typeof saved.exercises === 'object' ? saved.exercises : {};
-        state.history = Array.isArray(saved.history) ? saved.history : [];
-        state.mobility = saved.mobility && typeof saved.mobility === 'object' ? saved.mobility : {};
-      }
-    } catch {
-      localStorage.removeItem(STORAGE_KEY);
-    }
+    const STORAGE_KEY = 'plano_treino_gabriel_v2';
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    if (!state.exercises) state.exercises = {};
+    if (!state.history) state.history = [];
+    if (!state.mobility) state.mobility = {};
 
     let currentDay = getTodayKey();
     let calDate = new Date();
-    let timerSeconds = 90;
-    let timerDefault = 90;
-    let timerInterval = null;
-
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      updateHeaderVolume();
-    }
+    let timerSeconds = 90, timerDefault = 90, timerInterval = null;
 
     function getTodayKey() {
       const d = new Date().getDay();
-      if (d === 2) return 'ter';
-      if (d === 3) return 'qua';
-      if (d === 4) return 'qui';
-      if (d === 5) return 'sex';
-      return 'seg';
+      return { 2: 'ter', 3: 'qua', 4: 'qui', 5: 'sex' }[d] || 'seg';
     }
 
-    function escapeHtml(value) {
-      return String(value ?? '').replace(/[&<>"']/g, char => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'
-      })[char]);
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateHeader();
+    }
+
+    function getEx(id, sets) {
+      if (!state.exercises[id]) state.exercises[id] = { weight: 0, reps: Array(sets).fill(0), streak: 0, lastVolume: 0 };
+      while (state.exercises[id].reps.length < sets) state.exercises[id].reps.push(0);
+      return state.exercises[id];
     }
 
     function switchTab(tab) {
       ['treino', 'calendario', 'evolucao', 'ferramentas'].forEach(t => {
         document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
-        document.getElementById('nav-' + t).className = (t === tab ? 'tab-active' : 'tab-inactive') + ' text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-lg whitespace-nowrap';
+        document.getElementById('nav-' + t).className = (t === tab ? 'tab-on' : 'tab-off') + ' text-xs sm:text-sm px-3.5 py-1.5 rounded-full whitespace-nowrap';
       });
       if (tab === 'calendario') renderCalendar();
       if (tab === 'evolucao') renderEvolution();
@@ -381,336 +222,271 @@
     }
 
     function renderDayButtons() {
-      const container = document.getElementById('dayButtons');
-      container.innerHTML = '';
-      Object.keys(WORKOUT_PLAN).forEach(key => {
-        const btn = document.createElement('button');
-        const active = key === currentDay;
-        btn.className = (active ? 'bg-blue-600 text-white' : 'bg-slate-800 text-slate-300') + ' text-xs font-bold px-3 py-2 rounded-lg whitespace-nowrap';
-        btn.textContent = WORKOUT_PLAN[key].label;
-        btn.onclick = () => { currentDay = key; renderDayButtons(); renderWorkout(); };
-        container.appendChild(btn);
+      const el = document.getElementById('dayButtons');
+      el.innerHTML = '';
+      Object.keys(WORKOUT_PLAN).forEach(k => {
+        const b = document.createElement('button');
+        b.textContent = WORKOUT_PLAN[k].label;
+        b.className = (k === currentDay ? 'bg-sky-400 text-[#071a2f] font-extrabold' : 'surface-2 text-[#cbd5e1] font-semibold') + ' text-xs px-3.5 py-2 rounded-xl whitespace-nowrap';
+        b.onclick = () => { currentDay = k; renderDayButtons(); renderWorkout(); };
+        el.appendChild(b);
       });
     }
 
-    function getExData(id, sets) {
-      if (!state.exercises[id]) {
-        state.exercises[id] = {
-          weight: '',
-          notes: '',
-          reps: Array(sets).fill(''),
-          streak: 0
-        };
-      }
-      while (state.exercises[id].reps.length < sets) state.exercises[id].reps.push('');
-      return state.exercises[id];
+    function adjustWeight(id, sets, delta) {
+      const ex = getEx(id, sets);
+      ex.weight = Math.max(0, +(Number(ex.weight || 0) + delta).toFixed(1));
+      saveState();
+      renderWorkout();
+    }
+
+    function fillAllMax(id, sets, maxReps, restSec) {
+      const ex = getEx(id, sets);
+      ex.reps = Array(sets).fill(maxReps);
+      saveState();
+      renderWorkout();
+      startTimerWith(restSec);
+    }
+
+    function stepRep(id, sets, idx, delta, restSec) {
+      const ex = getEx(id, sets);
+      ex.reps[idx] = Math.max(0, (Number(ex.reps[idx]) || 0) + delta);
+      saveState();
+      renderWorkout();
+      if (delta > 0) startTimerWith(restSec);
     }
 
     function renderWorkout() {
       const day = WORKOUT_PLAN[currentDay];
-      const container = document.getElementById('workoutContainer');
-      const finishSection = document.getElementById('finishSection');
-      container.innerHTML = `<h2 class="text-base font-bold text-white mb-2">📅 ${day.title}</h2>`;
+      const box = document.getElementById('workoutContainer');
+      const finish = document.getElementById('finishSection');
+      box.innerHTML = `<h2 class="text-sm font-extrabold text-sky-300 uppercase tracking-wide">${day.title}</h2>`;
 
       if (day.rest) {
-        finishSection.classList.add('hidden');
+        finish.classList.add('hidden');
         const card = document.createElement('div');
-        card.className = 'bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-3';
-        day.checklist.forEach((item, idx) => {
-          const checked = !!state.mobility[idx];
-          const row = document.createElement('label');
-          row.className = 'flex items-center gap-3 text-sm cursor-pointer';
-          row.innerHTML = `<input type="checkbox" ${checked ? 'checked' : ''} class="w-4 h-4 accent-emerald-500" onchange="state.mobility[${idx}]=this.checked;saveState();" /> <span class="${checked ? 'line-through text-slate-500' : 'text-slate-200'}">${item}</span>`;
-          card.appendChild(row);
+        card.className = 'surface rounded-2xl p-4 space-y-2.5';
+        day.checklist.forEach((item, i) => {
+          const chk = !!state.mobility[i];
+          card.innerHTML += `<label class="flex items-center gap-3 text-sm cursor-pointer">
+            <input type="checkbox" ${chk ? 'checked' : ''} class="w-5 h-5 accent-emerald-400" onchange="state.mobility[${i}]=this.checked;saveState();renderWorkout();" />
+            <span class="${chk ? 'line-through text-[#64748b]' : ''}">${item}</span>
+          </label>`;
         });
-        container.appendChild(card);
-        updateHeaderVolume();
+        box.appendChild(card);
+        updateHeader();
         return;
       }
 
-      finishSection.classList.remove('hidden');
+      finish.classList.remove('hidden');
       day.exercises.forEach(ex => {
-        const data = getExData(ex.id, ex.sets);
-        const ready = data.streak >= 2;
+        const d = getEx(ex.id, ex.sets);
+        const ready = (d.streak || 0) >= 2;
         const card = document.createElement('div');
-        card.className = 'bg-slate-900 border ' + (ready ? 'border-emerald-500/70' : 'border-slate-800') + ' rounded-xl p-3.5';
+        card.className = `surface rounded-2xl p-3.5 ${ready ? 'ring-1 ring-emerald-400/70' : ''}`;
 
-        let repsInputs = '';
-        for (let i = 0; i < ex.sets; i++) {
-          repsInputs += `
-            <div class="flex flex-col items-center">
-              <span class="text-[10px] text-slate-400 mb-0.5">S${i + 1}</span>
-              <input type="number" min="0" placeholder="${ex.max}" value="${data.reps[i]}"
-                onchange="updateRep('${ex.id}', ${i}, this.value)"
-                class="w-12 bg-slate-800 border border-slate-700 rounded-lg py-1.5 text-center text-sm text-white" />
-            </div>`;
-        }
+        const repsHtml = d.reps.map((r, i) => `
+          <button onclick="stepRep('${ex.id}', ${ex.sets}, ${i}, 1, ${day.restSec})"
+            oncontextmenu="event.preventDefault(); stepRep('${ex.id}', ${ex.sets}, ${i}, -1, ${day.restSec});"
+            class="surface-2 rounded-xl px-2.5 py-2 min-w-[54px] text-center active:scale-95">
+            <div class="text-[10px] text-[#9fb0c9]">S${i + 1}</div>
+            <div class="text-sm font-extrabold ${r >= ex.max ? 'text-emerald-300' : 'text-white'}">${r || 0}</div>
+          </button>
+        `).join('');
 
         card.innerHTML = `
-          <div class="flex items-start justify-between gap-2 mb-2">
+          <div class="flex items-start justify-between gap-2 mb-2.5">
             <div>
-              <h3 class="font-bold text-sm text-white">${escapeHtml(ex.name)}</h3>
-              <p class="text-xs text-slate-400">${ex.sets}x${ex.min}-${ex.max} reps</p>
+              <div class="font-bold text-sm">${ex.name}</div>
+              <div class="text-xs text-[#9fb0c9]">${ex.sets}×${ex.min}-${ex.max} ${ex.unit ? '• ' + ex.unit : ''}</div>
             </div>
-            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${ready ? 'bg-emerald-500/20 text-emerald-400' : 'bg-slate-800 text-slate-300'}">
-              ${ready ? '🚀 Aumentar Carga!' : `Prog: ${data.streak}/2`}
+            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full ${ready ? 'bg-emerald-400/20 text-emerald-300' : 'surface-2 text-[#cbd5e1]'}">
+              ${ready ? 'Subir carga!' : `${d.streak || 0}/2`}
             </span>
           </div>
-          <div class="grid grid-cols-2 gap-2 mb-2.5">
-            <div>
-              <label class="text-[11px] text-slate-400 block mb-0.5">${ex.note || 'Peso (kg)'}</label>
-              <input type="number" step="0.5" placeholder="0" value="${data.weight}"
-                onchange="updateWeight('${ex.id}', this.value)"
-                class="w-full bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1.5 text-sm text-white" />
+
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <div class="flex items-center gap-1.5">
+              <button onclick="adjustWeight('${ex.id}', ${ex.sets}, -2.5)" class="surface-2 px-2.5 py-1.5 rounded-xl text-xs font-bold">-2.5</button>
+              <div class="px-3 py-1 rounded-xl bg-[#0f172a] border border-[#2c3a57] text-sm font-extrabold min-w-[68px] text-center">${d.weight || 0} kg</div>
+              <button onclick="adjustWeight('${ex.id}', ${ex.sets}, 2.5)" class="surface-2 px-2.5 py-1.5 rounded-xl text-xs font-bold">+2.5</button>
             </div>
-            <div>
-              <label class="text-[11px] text-slate-400 block mb-0.5">Notas</label>
-              <input type="text" placeholder="Ex: boa execução" value="${escapeHtml(data.notes || '')}"
-                onchange="updateNotes('${ex.id}', this.value)"
-                class="w-full bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1.5 text-sm text-white" />
-            </div>
+            <button onclick="fillAllMax('${ex.id}', ${ex.sets}, ${ex.max}, ${day.restSec})" class="bg-emerald-400/15 text-emerald-300 border border-emerald-400/40 text-xs font-bold px-3 py-1.5 rounded-xl">
+              Tudo ${ex.max} reps
+            </button>
           </div>
-          <div class="flex items-center gap-2 flex-wrap">
-            ${repsInputs}
+
+          <div class="flex gap-1.5 flex-wrap items-center">
+            ${repsHtml}
+            <span class="text-[10px] text-[#9fb0c9] ml-1">Toque = +1 rep</span>
           </div>
         `;
-        container.appendChild(card);
+        box.appendChild(card);
       });
-      updateHeaderVolume();
+      updateHeader();
     }
 
-    function updateWeight(id, val) { state.exercises[id].weight = val; saveState(); }
-    function updateNotes(id, val) { state.exercises[id].notes = val; saveState(); }
-    function updateRep(id, idx, val) { state.exercises[id].reps[idx] = val; saveState(); }
-
-    function updateHeaderVolume() {
+    function updateHeader() {
       const day = WORKOUT_PLAN[currentDay];
       if (!day || day.rest) {
-        document.getElementById('headerVolume').textContent = 'Dia de Descanso';
+        document.getElementById('headerVolume').textContent = 'Descanso';
+        document.getElementById('headerDone').textContent = 'Mobilidade';
         return;
       }
-      let total = 0;
+      let vol = 0, done = 0, total = 0;
       day.exercises.forEach(ex => {
-        const d = getExData(ex.id, ex.sets);
-        const w = parseFloat(d.weight) || 0;
-        d.reps.forEach(r => { total += w * (parseInt(r, 10) || 0); });
+        const d = getEx(ex.id, ex.sets);
+        total += ex.sets;
+        d.reps.forEach(r => {
+          if (r > 0) done++;
+          vol += (Number(d.weight) || 0) * (Number(r) || 0);
+        });
       });
-      document.getElementById('headerVolume').textContent = `Volume: ${total.toLocaleString('pt-BR')} kg`;
+      document.getElementById('headerVolume').textContent = `Vol: ${vol.toLocaleString('pt-BR')} kg`;
+      document.getElementById('headerDone').textContent = `${done}/${total} séries`;
     }
 
     function finishWorkout() {
       const day = WORKOUT_PLAN[currentDay];
       if (day.rest) return;
-      let totalVol = 0;
+      let vol = 0;
+      const summary = [];
       day.exercises.forEach(ex => {
-        const d = getExData(ex.id, ex.sets);
-        const w = parseFloat(d.weight) || 0;
-        const hitMaxAll = d.reps.length === ex.sets && d.reps.every(r => (parseInt(r, 10) || 0) >= ex.max);
-        d.streak = hitMaxAll ? (d.streak || 0) + 1 : 0;
-        d.reps.forEach(r => { totalVol += w * (parseInt(r, 10) || 0); });
+        const d = getEx(ex.id, ex.sets);
+        const exVol = d.reps.reduce((a, r) => a + (Number(d.weight) || 0) * (Number(r) || 0), 0);
+        const prevVol = d.lastVolume || 0;
+        const deltaPct = prevVol > 0 ? Math.round(((exVol - prevVol) / prevVol) * 100) : null;
+        const hitMax = d.reps.every(r => Number(r) >= ex.max);
+        d.streak = hitMax ? (d.streak || 0) + 1 : 0;
+        d.lastVolume = exVol;
+        vol += exVol;
+        summary.push({ name: ex.name, weight: d.weight, vol: exVol, deltaPct, streak: d.streak });
       });
 
-      const today = new Date();
-      const dateStr = [
-        today.getFullYear(),
-        String(today.getMonth() + 1).padStart(2, '0'),
-        String(today.getDate()).padStart(2, '0')
-      ].join('-');
-      state.history.unshift({
-        date: dateStr,
-        day: currentDay,
-        title: day.title,
-        volume: totalVol
-      });
+      const date = new Date().toISOString().split('T')[0];
+      state.history.unshift({ date, day: currentDay, title: day.title, volume: vol, summary });
       saveState();
       renderWorkout();
-      alert(`✅ Treino "${day.title}" salvo!\nVolume total: ${totalVol.toLocaleString('pt-BR')} kg.`);
-    }
-
-    function changeMonth(delta) {
-      calDate.setMonth(calDate.getMonth() + delta);
-      renderCalendar();
-    }
-
-    function renderCalendar() {
-      const year = calDate.getFullYear();
-      const month = calDate.getMonth();
-      document.getElementById('calTitle').textContent = calDate.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
-      const firstDay = new Date(year, month, 1).getDay();
-      const daysInMonth = new Date(year, month + 1, 0).getDate();
-      const grid = document.getElementById('calGrid');
-      grid.innerHTML = '';
-
-      for (let i = 0; i < firstDay; i++) grid.innerHTML += '<div></div>';
-
-      const trainedDates = new Set(state.history.map(h => h.date));
-      for (let d = 1; d <= daysInMonth; d++) {
-        const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-        const hasWorkout = trainedDates.has(iso);
-        grid.innerHTML += `<div class="aspect-square flex items-center justify-center rounded-lg text-xs font-semibold ${hasWorkout ? 'bg-emerald-600 text-white' : 'bg-slate-800/60 text-slate-300'}">${d}</div>`;
-      }
-
-      const histEl = document.getElementById('historyList');
-      if (!state.history.length) {
-        histEl.innerHTML = '<p class="text-slate-500">Nenhum treino finalizado ainda.</p>';
-      } else {
-        histEl.innerHTML = state.history.slice(0, 15).map(h =>
-          `<div class="flex justify-between items-center bg-slate-800/70 px-3 py-2 rounded-lg">
-            <div><strong class="text-white">${escapeHtml(h.title)}</strong><span class="block text-slate-400">${escapeHtml(h.date)}</span></div>
-            <span class="text-emerald-400 font-semibold">${(Number(h.volume) || 0).toLocaleString('pt-BR')} kg</span>
-          </div>`
-        ).join('');
-      }
+      alert(`✅ ${day.title} salvo! Volume: ${vol.toLocaleString('pt-BR')} kg.`);
     }
 
     function renderEvolution() {
-      const list = document.getElementById('rmList');
-      const items = [];
+      const ins = document.getElementById('insightsBox');
+      const last = state.history[0];
+      if (!last || !last.summary) {
+        ins.innerHTML = '<p class="text-[#9fb0c9]">Finalize ao menos 1 treino para ver o comparativo vs. anterior.</p>';
+      } else {
+        ins.innerHTML = last.summary.map(s => {
+          const badge = s.deltaPct === null ? 'Base' : (s.deltaPct >= 0 ? `+${s.deltaPct}% vol` : `${s.deltaPct}% vol`);
+          return `<div class="surface-2 rounded-xl px-3 py-2 flex justify-between">
+            <span><strong>${s.name}</strong> (${s.weight} kg)</span>
+            <span class="${s.deltaPct < 0 ? 'text-amber-300' : 'text-emerald-300'} font-bold">${badge}</span>
+          </div>`;
+        }).join('');
+      }
+
+      const rmList = document.getElementById('rmList');
+      const rows = [];
       Object.values(WORKOUT_PLAN).forEach(day => {
         if (day.rest) return;
         day.exercises.forEach(ex => {
-          const d = getExData(ex.id, ex.sets);
-          const w = parseFloat(d.weight) || 0;
-          const maxReps = Math.max(0, ...d.reps.map(r => parseInt(r, 10) || 0));
-          const rm = w > 0 && maxReps > 0 ? Math.round(w * (1 + maxReps / 30)) : 0;
-          items.push({ name: ex.name, w, maxReps, rm, streak: d.streak || 0 });
+          const d = getEx(ex.id, ex.sets);
+          const maxR = Math.max(0, ...d.reps);
+          const rm = d.weight > 0 && maxR > 0 ? Math.round(d.weight * (1 + maxR / 30)) : 0;
+          rows.push(`<div class="surface-2 rounded-xl px-3 py-2 flex justify-between text-xs">
+            <span>${ex.name}</span><strong class="text-sky-300">${rm ? rm + ' kg' : '-'}</strong>
+          </div>`);
         });
       });
+      rmList.innerHTML = rows.join('');
+    }
 
-      list.innerHTML = items.map(i => `
-        <div class="bg-slate-800/70 rounded-lg p-2.5 flex items-center justify-between text-xs">
-          <div>
-            <div class="font-semibold text-white">${i.name}</div>
-            <div class="text-slate-400">Carga: ${i.w || '-'} kg • Melhor série: ${i.maxReps || '-'} reps</div>
-          </div>
-          <div class="text-right">
-            <div class="font-bold text-blue-400">${i.rm ? i.rm + ' kg' : '-'}</div>
-            <div class="text-[10px] text-slate-400">1RM est.</div>
-          </div>
-        </div>
-      `).join('');
+    function copySummaryForAI() {
+      const day = WORKOUT_PLAN[currentDay];
+      if (day.rest) return;
+      const lines = [`Treino: ${day.title}`];
+      day.exercises.forEach(ex => {
+        const d = getEx(ex.id, ex.sets);
+        lines.push(`- ${ex.name}: ${d.weight || 0}kg | reps [${d.reps.join(',')}] | streak ${d.streak || 0}/2`);
+      });
+      navigator.clipboard?.writeText(lines.join('\n'));
+      alert('📋 Resumo copiado! Cole aqui no chat para receber insights.');
+    }
+
+    function changeMonth(d) { calDate.setMonth(calDate.getMonth() + d); renderCalendar(); }
+    function renderCalendar() {
+      const y = calDate.getFullYear(), m = calDate.getMonth();
+      document.getElementById('calTitle').textContent = calDate.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+      const first = new Date(y, m, 1).getDay(), days = new Date(y, m + 1, 0).getDate();
+      const set = new Set(state.history.map(h => h.date));
+      const grid = document.getElementById('calGrid');
+      grid.innerHTML = '';
+      for (let i = 0; i < first; i++) grid.innerHTML += '<div></div>';
+      for (let d = 1; d <= days; d++) {
+        const iso = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        grid.innerHTML += `<div class="aspect-square rounded-xl flex items-center justify-center text-xs font-bold ${set.has(iso) ? 'bg-emerald-400 text-[#06281e]' : 'surface-2'}">${d}</div>`;
+      }
+      document.getElementById('historyList').innerHTML = state.history.slice(0, 12).map(h =>
+        `<div class="surface-2 rounded-xl px-3 py-2 flex justify-between"><span><strong>${h.title}</strong> • ${h.date}</span><span class="text-emerald-300 font-bold">${h.volume.toLocaleString('pt-BR')} kg</span></div>`
+      ).join('') || '<p class="text-[#9fb0c9]">Sem registros ainda.</p>';
     }
 
     function calcPlates() {
-      const total = parseFloat(document.getElementById('calcTotal').value) || 0;
-      const bar = parseFloat(document.getElementById('calcBar').value) || 0;
-      let perSide = (total - bar) / 2;
-      const el = document.getElementById('plateResult');
-      if (perSide <= 0) {
-        el.textContent = 'Apenas a barra (ou valor inválido).';
-        return;
-      }
-      const plates = [25, 20, 15, 10, 5, 2.5, 1.25];
-      const used = [];
-      plates.forEach(p => {
-        const count = Math.floor(perSide / p);
-        if (count > 0) {
-          used.push(`${count}× ${p}kg`);
-          perSide = +(perSide - count * p).toFixed(2);
-        }
+      const total = Number(document.getElementById('calcTotal').value) || 0;
+      const bar = Number(document.getElementById('calcBar').value) || 0;
+      let side = (total - bar) / 2;
+      if (side <= 0) { document.getElementById('plateResult').textContent = 'Só a barra.'; return; }
+      const out = [];
+      [25, 20, 15, 10, 5, 2.5, 1.25].forEach(p => {
+        const n = Math.floor(side / p);
+        if (n > 0) { out.push(`${n}×${p}kg`); side = +(side - n * p).toFixed(2); }
       });
-      el.textContent = `Coloque por lado: ${used.join(' + ')}${perSide > 0 ? ` (sobra ${perSide}kg)` : ''}`;
+      document.getElementById('plateResult').textContent = `Por lado: ${out.join(' + ')}`;
     }
 
-    function updateTimerDisplay() {
-      const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
-      const s = String(timerSeconds % 60).padStart(2, '0');
-      document.getElementById('timerDisplay').textContent = `${m}:${s}`;
-    }
-
-    function setTimer(sec) {
-      clearInterval(timerInterval);
-      timerInterval = null;
-      timerDefault = sec;
-      timerSeconds = sec;
-      document.getElementById('timerBtn').textContent = 'Iniciar';
-      updateTimerDisplay();
-    }
-
-    function toggleTimer() {
-      if (timerInterval) {
-        clearInterval(timerInterval);
-        timerInterval = null;
-        document.getElementById('timerBtn').textContent = 'Iniciar';
-      } else {
-        document.getElementById('timerBtn').textContent = 'Pausar';
-        timerInterval = setInterval(() => {
-          if (timerSeconds > 0) {
-            timerSeconds--;
-            updateTimerDisplay();
-          } else {
-            clearInterval(timerInterval);
-            timerInterval = null;
-            document.getElementById('timerBtn').textContent = 'Iniciar';
-            try {
-              const ctx = new (window.AudioContext || window.webkitAudioContext)();
-              const osc = ctx.createOscillator();
-              osc.frequency.value = 880;
-              osc.connect(ctx.destination);
-              osc.start();
-              setTimeout(() => osc.stop(), 300);
-            } catch (e) {}
-          }
-        }, 1000);
-      }
-    }
-
+    function startTimerWith(sec) { timerDefault = sec; timerSeconds = sec; clearInterval(timerInterval); timerInterval = null; toggleTimer(); }
+    function setTimer(sec) { clearInterval(timerInterval); timerInterval = null; timerDefault = timerSeconds = sec; document.getElementById('timerBtn').textContent = 'Iniciar'; paintTimer(); }
     function resetTimer() { setTimer(timerDefault); }
+    function paintTimer() {
+      document.getElementById('timerDisplay').textContent =
+        `${String(Math.floor(timerSeconds / 60)).padStart(2, '0')}:${String(timerSeconds % 60).padStart(2, '0')}`;
+    }
+    function toggleTimer() {
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; document.getElementById('timerBtn').textContent = 'Iniciar'; return; }
+      document.getElementById('timerBtn').textContent = 'Pausar';
+      timerInterval = setInterval(() => {
+        if (timerSeconds > 0) { timerSeconds--; paintTimer(); }
+        else { clearInterval(timerInterval); timerInterval = null; document.getElementById('timerBtn').textContent = 'Iniciar'; }
+      }, 1000);
+    }
 
     function exportData() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
-      const url = URL.createObjectURL(blob);
-      const today = new Date();
-      const dateStr = [
-        today.getFullYear(),
-        String(today.getMonth() + 1).padStart(2, '0'),
-        String(today.getDate()).padStart(2, '0')
-      ].join('-');
-      a.href = url;
-      a.download = `backup-treino-gabriel-${dateStr}.json`;
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
+      a.download = `treino-gabriel-${new Date().toISOString().split('T')[0]}.json`;
       a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
-
-    function importData(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = ev => {
-        try {
-          const imported = JSON.parse(ev.target.result);
-          if (!imported || typeof imported !== 'object' ||
-              !imported.exercises || typeof imported.exercises !== 'object' ||
-              !Array.isArray(imported.history) ||
-              !imported.mobility || typeof imported.mobility !== 'object') {
-            throw new Error('Formato de backup inválido');
-          }
-          state = {
-            exercises: imported.exercises,
-            history: imported.history,
-            mobility: imported.mobility
-          };
-          saveState();
-          renderWorkout();
-          alert('✅ Backup importado com sucesso!');
-        } catch {
-          alert('❌ Arquivo JSON inválido.');
-        }
-      };
-      reader.readAsText(file);
+    function importFile(e) {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => { state = JSON.parse(ev.target.result); saveState(); renderWorkout(); alert('✅ Importado!'); };
+      r.readAsText(f);
     }
-
+    function applyPastedJson() {
+      try {
+        const parsed = JSON.parse(document.getElementById('jsonPaste').value);
+        state = { exercises: parsed.exercises || {}, history: parsed.history || [], mobility: parsed.mobility || {} };
+        saveState(); renderWorkout(); alert('✅ JSON aplicado!');
+      } catch { alert('❌ JSON inválido.'); }
+    }
     function resetAllData() {
-      if (!confirm('Tem certeza que deseja apagar todas as cargas e histórico deste navegador?')) return;
+      if (!confirm('Apagar dados locais?')) return;
       localStorage.removeItem(STORAGE_KEY);
       state = { exercises: {}, history: [], mobility: {} };
       renderWorkout();
     }
 
-    renderDayButtons();
-    renderWorkout();
-    updateTimerDisplay();
+    renderDayButtons(); renderWorkout(); paintTimer();
   </script>
 </body>
 </html>
