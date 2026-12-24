@@ -15,7 +15,6 @@
       --text: #eef2f7;
       --muted: #9fb0c9;
       --accent: #38bdf8;
-      --warn: #fbbf24;
     }
     body {
       background: var(--bg);
@@ -27,6 +26,8 @@
     .surface-2 { background: var(--card-2); border: 1px solid var(--border); }
     .tab-on { background: var(--accent); color: #071a2f; font-weight: 800; }
     .tab-off { background: var(--card-2); color: var(--muted); font-weight: 600; }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
   </style>
 </head>
 <body class="min-h-screen pb-28">
@@ -34,7 +35,7 @@
     <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
       <div>
         <h1 class="text-base sm:text-lg font-extrabold tracking-tight">💪 Treino Rápido</h1>
-        <p class="text-xs text-[#9fb0c9]">Gabriel • GitHub Pages • 1-toque</p>
+        <p class="text-xs text-[#9fb0c9]">Gabriel • GitHub Pages • 1 kg</p>
       </div>
       <div class="flex items-center gap-3">
         <a href="./corrida.html" class="surface-2 text-sky-300 text-xs font-extrabold px-3 py-1.5 rounded-xl whitespace-nowrap">
@@ -130,36 +131,6 @@
     </section>
   </main>
 
-  <!-- Modal Seletor Rápido de Carga (1 kg) -->
-  <div id="weightModal" class="fixed inset-0 z-50 hidden bg-black/70 flex items-end sm:items-center justify-center p-4" onclick="if(event.target===this)closeWeightModal()">
-    <div class="surface w-full max-w-md rounded-2xl p-4 space-y-3">
-      <div class="flex items-center justify-between">
-        <div>
-          <div id="wmTitle" class="font-extrabold text-sm text-white">Carga</div>
-          <div class="text-xs text-[#9fb0c9]">Ajuste de 1 kg ou atalho rápido</div>
-        </div>
-        <button onclick="closeWeightModal()" class="surface-2 px-3 py-1 rounded-xl text-xs">Fechar</button>
-      </div>
-      <div class="flex items-center justify-center gap-3 py-2">
-        <button onclick="stepModalWeight(-1)" class="surface-2 w-12 h-12 rounded-2xl text-xl font-extrabold">-1</button>
-        <div id="wmValue" class="text-2xl font-extrabold text-sky-300 min-w-[96px] text-center">0 kg</div>
-        <button onclick="stepModalWeight(1)" class="surface-2 w-12 h-12 rounded-2xl text-xl font-extrabold">+1</button>
-      </div>
-      <div class="grid grid-cols-4 gap-2">
-        <button onclick="setModalWeight(10)" class="surface-2 py-2 rounded-xl text-xs font-bold">10 kg</button>
-        <button onclick="setModalWeight(20)" class="surface-2 py-2 rounded-xl text-xs font-bold">20 kg</button>
-        <button onclick="setModalWeight(30)" class="surface-2 py-2 rounded-xl text-xs font-bold">30 kg</button>
-        <button onclick="setModalWeight(40)" class="surface-2 py-2 rounded-xl text-xs font-bold">40 kg</button>
-        <button onclick="setModalWeight(50)" class="surface-2 py-2 rounded-xl text-xs font-bold">50 kg</button>
-        <button onclick="setModalWeight(60)" class="surface-2 py-2 rounded-xl text-xs font-bold">60 kg</button>
-        <button onclick="setModalWeight(80)" class="surface-2 py-2 rounded-xl text-xs font-bold">80 kg</button>
-        <button onclick="setModalWeight(100)" class="surface-2 py-2 rounded-xl text-xs font-bold">100 kg</button>
-      </div>
-      <button onclick="confirmModalWeight()" class="w-full bg-sky-400 text-[#071a2f] font-extrabold py-3 rounded-xl text-sm">Salvar carga</button>
-    </div>
-  </div>
-
-  <!-- Cronômetro Flutuante -->
   <div class="fixed bottom-0 inset-x-0 bg-[#111622]/95 border-t border-[#2c3a57] px-4 py-2.5 z-40">
     <div class="max-w-3xl mx-auto flex items-center justify-between gap-2">
       <div class="flex items-center gap-2">
@@ -220,7 +191,7 @@
       ]}
     };
 
-    const STORAGE_KEY = 'plano_treino_gabriel_v4';
+    const STORAGE_KEY = 'plano_treino_gabriel_v6';
     const RUN_KEY = 'corrida_gabriel_v1';
 
     let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
@@ -231,7 +202,6 @@
     let currentDay = getTodayKey();
     let calDate = new Date();
     let timerSeconds = 90, timerDefault = 90, timerInterval = null;
-    let wmTarget = { id: null, sets: 3, value: 0 };
 
     function getTodayKey() {
       const d = new Date().getDay();
@@ -250,27 +220,19 @@
       return state.exercises[id];
     }
 
-    function openWeightModal(id, sets, name) {
+    function setDirectWeight(id, sets, rawValue) {
       const d = getEx(id, sets);
-      wmTarget = { id, sets, value: Math.round(Number(d.weight) || 0) };
-      document.getElementById('wmTitle').textContent = name;
-      document.getElementById('wmValue').textContent = `${wmTarget.value} kg`;
-      document.getElementById('weightModal').classList.remove('hidden');
-    }
-    function closeWeightModal() { document.getElementById('weightModal').classList.add('hidden'); }
-    function stepModalWeight(delta) {
-      wmTarget.value = Math.max(0, Math.round(wmTarget.value + delta));
-      document.getElementById('wmValue').textContent = `${wmTarget.value} kg`;
-    }
-    function setModalWeight(val) {
-      wmTarget.value = Math.round(val);
-      document.getElementById('wmValue').textContent = `${wmTarget.value} kg`;
-    }
-    function confirmModalWeight() {
-      const d = getEx(wmTarget.id, wmTarget.sets);
-      d.weight = wmTarget.value;
+      const parsed = parseFloat(String(rawValue).replace(',', '.'));
+      d.weight = Number.isFinite(parsed) && parsed >= 0 ? parsed : 0;
       saveState();
-      closeWeightModal();
+      updateHeader();
+    }
+
+    function adjustWeight(id, sets, delta) {
+      const d = getEx(id, sets);
+      const current = Number(d.weight) || 0;
+      d.weight = Math.max(0, Math.round(current + delta));
+      saveState();
       renderWorkout();
     }
 
@@ -354,12 +316,6 @@
       });
     }
 
-    function adjustWeight(id, sets, delta) {
-      const ex = getEx(id, sets);
-      ex.weight = Math.max(0, Math.round((Number(ex.weight) || 0) + delta));
-      saveState(); renderWorkout();
-    }
-
     function fillAllMax(id, sets, maxReps, restSec) {
       const ex = getEx(id, sets);
       ex.reps = Array(sets).fill(maxReps);
@@ -411,8 +367,7 @@
           </button>
         `).join('');
 
-        const safeName = ex.name.replace(/'/g, "\\'");
-        const weightKg = Math.round(Number(d.weight) || 0);
+        const weightKg = Number(d.weight) || 0;
 
         card.innerHTML = `
           <div class="flex items-start justify-between gap-2 mb-2.5">
@@ -433,11 +388,14 @@
 
           <div class="flex items-center justify-between gap-2 mb-2.5">
             <div class="flex items-center gap-1.5">
-              <button onclick="adjustWeight('${ex.id}', ${ex.sets}, -1)" class="surface-2 px-3 py-1.5 rounded-xl text-xs font-extrabold">-1</button>
-              <button onclick="openWeightModal('${ex.id}', ${ex.sets}, '${safeName}')" class="px-3 py-1.5 rounded-xl bg-[#0f172a] border border-sky-400/50 text-sky-300 text-sm font-extrabold min-w-[74px] text-center">
-                ${weightKg} kg
-              </button>
-              <button onclick="adjustWeight('${ex.id}', ${ex.sets}, 1)" class="surface-2 px-3 py-1.5 rounded-xl text-xs font-extrabold">+1</button>
+              <button type="button" onclick="adjustWeight('${ex.id}', ${ex.sets}, -1)" class="surface-2 px-3 py-1.5 rounded-xl text-xs font-extrabold">-1</button>
+              <div class="flex items-center px-2.5 py-1 rounded-xl bg-[#0f172a] border border-sky-400/50">
+                <input type="number" step="1" min="0" value="${weightKg}"
+                  onchange="setDirectWeight('${ex.id}', ${ex.sets}, this.value)"
+                  class="w-14 bg-transparent text-sky-300 text-sm font-extrabold text-center focus:outline-none" />
+                <span class="text-xs text-[#9fb0c9] font-bold ml-0.5">kg</span>
+              </div>
+              <button type="button" onclick="adjustWeight('${ex.id}', ${ex.sets}, 1)" class="surface-2 px-3 py-1.5 rounded-xl text-xs font-extrabold">+1</button>
             </div>
             <button onclick="fillAllMax('${ex.id}', ${ex.sets}, ${ex.max}, ${day.restSec})" class="bg-sky-400/15 text-sky-300 border border-sky-400/40 text-xs font-bold px-3 py-1.5 rounded-xl">
               Tudo ${ex.max} reps
