@@ -3,15 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Treino Rápido — Gabriel</title>
+  <title>G-TRACK • Treino de Força</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="./gtrack-brand.js"></script>
   <style>
     :root {
-      --bg: #111622;
-      --card: #182032;
-      --card-2: #202b42;
-      --border: #2c3a57;
+      --bg: #0b101b;
+      --card: #121a2d;
+      --card-2: #19243d;
+      --border: #253454;
       --text: #eef2f7;
       --muted: #9fb0c9;
       --accent: #38bdf8;
@@ -31,13 +32,10 @@
   </style>
 </head>
 <body class="min-h-screen pb-28">
-  <header class="sticky top-0 z-30 bg-[#111622]/95 backdrop-blur border-b border-[#2c3a57]">
+  <header class="sticky top-0 z-30 bg-[#0b101b]/95 backdrop-blur border-b border-[#253454]">
     <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-      <div>
-        <h1 class="text-base sm:text-lg font-extrabold tracking-tight">💪 Treino Rápido</h1>
-        <p class="text-xs text-[#9fb0c9]">Gabriel • GitHub Pages • 1 kg</p>
-      </div>
-      <div class="flex items-center gap-3">
+      <div data-gtrack-brand class="min-w-0"></div>
+      <div class="flex items-center gap-3 shrink-0">
         <a href="./corrida.html" class="surface-2 text-sky-300 text-xs font-extrabold px-3 py-1.5 rounded-xl whitespace-nowrap">
           🏃 Corrida
         </a>
@@ -131,7 +129,7 @@
     </section>
   </main>
 
-  <div class="fixed bottom-0 inset-x-0 bg-[#111622]/95 border-t border-[#2c3a57] px-4 py-2.5 z-40">
+  <div class="fixed bottom-0 inset-x-0 bg-[#0b101b]/95 border-t border-[#253454] px-4 py-2.5 z-40">
     <div class="max-w-3xl mx-auto flex items-center justify-between gap-2">
       <div class="flex items-center gap-2">
         <span class="text-sm">⏱️</span>
@@ -389,7 +387,7 @@
           <div class="flex items-center justify-between gap-2 mb-2.5">
             <div class="flex items-center gap-1.5">
               <button type="button" onclick="adjustWeight('${ex.id}', ${ex.sets}, -1)" class="surface-2 px-3 py-1.5 rounded-xl text-xs font-extrabold">-1</button>
-              <div class="flex items-center px-2.5 py-1 rounded-xl bg-[#0f172a] border border-sky-400/50">
+              <div class="flex items-center px-2.5 py-1 rounded-xl bg-[#0b101b] border border-sky-400/50">
                 <input type="number" step="1" min="0" value="${weightKg}"
                   onchange="setDirectWeight('${ex.id}', ${ex.sets}, this.value)"
                   class="w-14 bg-transparent text-sky-300 text-sm font-extrabold text-center focus:outline-none" />
@@ -404,7 +402,7 @@
 
           <div class="flex gap-1.5 flex-wrap items-center">${repsHtml}</div>
           ${d.photo ? `
-            <div class="mt-2.5 flex items-center gap-2.5 bg-[#0f172a] border border-[#2c3a57] rounded-xl p-2">
+            <div class="mt-2.5 flex items-center gap-2.5 bg-[#0b101b] border border-[#253454] rounded-xl p-2">
               <img src="${d.photo}" alt="Foto da máquina" class="w-12 h-12 rounded-lg object-cover shrink-0" />
               <div class="text-[11px] text-[#9fb0c9] flex-1">
                 <div>OCR: <strong class="text-sky-300">${d.ocrHint || '-'}</strong></div>
