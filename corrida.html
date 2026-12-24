@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Corrida & Interferência — Gabriel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: #f8fafc; color: #0f172a; font-family: system-ui, -apple-system, sans-serif; }
+    .card { background: #ffffff; border: 1px solid #e2e8f0; }
+  </style>
+</head>
+<body class="min-h-screen pb-14">
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div>
+        <h1 class="text-base sm:text-lg font-extrabold text-slate-900">🏃 Corrida, Gasto & Interferência</h1>
+        <p class="text-xs text-slate-500">Base científica: MET/ACSM • Efeito de concorrência • Metas</p>
+      </div>
+      <a href="./index.html" class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold px-3.5 py-2 rounded-xl border border-slate-300">
+        ← Musculação
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 pt-5 space-y-5">
+    <section class="card rounded-2xl p-4 space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-extrabold text-blue-700 uppercase tracking-wide">1. Seu Perfil & Metas</h2>
+        <button onclick="saveProfile()" class="bg-blue-600 text-white text-xs font-bold px-3.5 py-1.5 rounded-xl">Salvar perfil</button>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
+        <label class="block">
+          <span class="text-slate-500 block mb-1">Peso (kg)</span>
+          <input id="pWeight" type="number" step="0.1" value="80" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 bg-slate-50" />
+        </label>
+        <label class="block">
+          <span class="text-slate-500 block mb-1">Altura (cm)</span>
+          <input id="pHeight" type="number" value="178" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 bg-slate-50" />
+        </label>
+        <label class="block">
+          <span class="text-slate-500 block mb-1">Idade</span>
+          <input id="pAge" type="number" value="30" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 bg-slate-50" />
+        </label>
+        <label class="block">
+          <span class="text-slate-500 block mb-1">Meta KM/sem</span>
+          <input id="pGoalKm" type="number" value="25" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 bg-slate-50" />
+        </label>
+        <label class="block">
+          <span class="text-slate-500 block mb-1">Meta 5K (min)</span>
+          <input id="pGoal5k" type="number" step="0.5" value="24" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 bg-slate-50" />
+        </label>
+      </div>
+    </section>
+
+    <section class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div class="card rounded-2xl p-3.5">
+        <div class="text-[11px] text-slate-500">KM (7 dias)</div>
+        <div id="kpiKm" class="text-xl font-extrabold text-blue-700">0 km</div>
+        <div id="kpiGoalPct" class="text-[11px] text-slate-500">0% da meta</div>
+      </div>
+      <div class="card rounded-2xl p-3.5">
+        <div class="text-[11px] text-slate-500">Gasto Corrida (7d)</div>
+        <div id="kpiKcal" class="text-xl font-extrabold text-sky-700">0 kcal</div>
+        <div class="text-[11px] text-slate-500">Estimativa MET</div>
+      </div>
+      <div class="card rounded-2xl p-3.5">
+        <div class="text-[11px] text-slate-500">Concorrência Força</div>
+        <div id="kpiInterference" class="text-xl font-extrabold text-amber-600">Baixa</div>
+        <div id="kpiStrengthVol" class="text-[11px] text-slate-500">Vol força: 0 kg</div>
+      </div>
+      <div class="card rounded-2xl p-3.5">
+        <div class="text-[11px] text-slate-500">Projeção 4 sem</div>
+        <div id="kpiProjection" class="text-sm font-extrabold text-slate-800 mt-1">-</div>
+        <div class="text-[11px] text-slate-500">Conservadora</div>
+      </div>
+    </section>
+
+    <section class="card rounded-2xl p-4 space-y-3">
+      <h2 class="text-sm font-extrabold text-blue-700 uppercase tracking-wide">2. Registrar Corrida</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
+        <label class="block">
+          <span class="text-slate-500 block mb-1">Data</span>
+          <input id="rDate" type="date" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 bg-slate-50" />
+        </label>
+        <label class="block">
+          <span class="text-slate-500 block mb-1">Tipo</span>
+          <select id="rType" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 bg-slate-50">
+            <option value="Z2 Base">Z2 Base</option>
+            <option value="Longão">Longão</option>
+            <option value="Intervalado">Intervalado</option>
+            <option value="Regenerativo">Regenerativo</option>
+          </select>
+        </label>
+        <label class="block">
+          <span class="text-slate-500 block mb-1">Distância (km)</span>
+          <input id="rDist" type="number" step="0.1" value="5" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 bg-slate-50" />
+        </label>
+        <label class="block">
+          <span class="text-slate-500 block mb-1">Tempo (min)</span>
+          <input id="rTime" type="number" step="0.5" value="28" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 bg-slate-50" />
+        </label>
+        <label class="block">
+          <span class="text-slate-500 block mb-1">Elevação D+ (m)</span>
+          <input id="rElev" type="number" value="40" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 bg-slate-50" />
+        </label>
+      </div>
+      <button onclick="addRun()" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-2.5 rounded-xl text-sm">
+        + Adicionar corrida
+      </button>
+      <div id="runList" class="space-y-2 text-xs pt-2"></div>
+    </section>
+
+    <section class="card rounded-2xl p-4 space-y-3">
+      <h2 class="text-sm font-extrabold text-blue-700 uppercase tracking-wide">3. Planilha Base Encaixada (Seg–Sex + FDS)</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs text-left border-collapse">
+          <thead>
+            <tr class="border-b border-slate-200 text-slate-500">
+              <th class="py-2 pr-3">Dia</th>
+              <th class="py-2 pr-3">Força</th>
+              <th class="py-2 pr-3">Corrida</th>
+              <th class="py-2">Justificativa</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            <tr><td class="py-2 font-bold">Seg</td><td>Upper A</td><td>15–20 min Z2 (opcional)</td><td>Base leve sem drenar pernas</td></tr>
+            <tr><td class="py-2 font-bold">Ter</td><td>Lower A</td><td>Sem corrida</td><td>Evita interferência em agachamento/terra</td></tr>
+            <tr><td class="py-2 font-bold">Qua</td><td>Mobilidade</td><td>30–45 min Z2</td><td>Capilarização e recuperação ativa</td></tr>
+            <tr><td class="py-2 font-bold">Qui</td><td>Upper B</td><td>Tiros curtos (opcional)</td><td>VO2 máx longe do dia de posterior</td></tr>
+            <tr><td class="py-2 font-bold">Sex</td><td>Lower B</td><td>Sem corrida</td><td>Preserva quadril e posteriores</td></tr>
+            <tr><td class="py-2 font-bold">Sáb/Dom</td><td>Livre</td><td>1 Longão Z2 + 1 Folga</td><td>Economia de corrida e aderência</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card rounded-2xl p-4 text-xs text-slate-600 space-y-1.5">
+      <h2 class="font-extrabold text-slate-800">Nota científica & limites</h2>
+      <p>• <strong>Gasto calórico:</strong> aproximação por MET ajustado ao pace e massa corporal (com leve ajuste por altimetria); relógio com FC melhora a precisão.</p>
+      <p>• <strong>Concorrência:</strong> sessões intervaladas ou longões próximos a <em>Lower A/B</em> elevam fadiga neuromuscular; priorize separação de horas ou dias.</p>
+      <p>• <strong>Massa muscular:</strong> projeções são estimativas conservadoras — proteína adequada, sono e balanço calórico mandam no resultado real.</p>
+    </section>
+  </main>
+
+  <script>
+    const RUN_KEY = 'corrida_gabriel_v1';
+    const STRENGTH_KEY = 'plano_treino_gabriel_v6';
+
+    let runData = JSON.parse(localStorage.getItem(RUN_KEY) || '{}');
+    if (!runData.profile) runData.profile = { weight: 80, height: 178, age: 30, goalKm: 25, goal5k: 24 };
+    if (!runData.runs) runData.runs = [];
+
+    document.getElementById('rDate').value = new Date().toISOString().split('T')[0];
+    document.getElementById('pWeight').value = runData.profile.weight;
+    document.getElementById('pHeight').value = runData.profile.height;
+    document.getElementById('pAge').value = runData.profile.age;
+    document.getElementById('pGoalKm').value = runData.profile.goalKm;
+    document.getElementById('pGoal5k').value = runData.profile.goal5k;
+
+    function saveRunData() { localStorage.setItem(RUN_KEY, JSON.stringify(runData)); }
+
+    function saveProfile() {
+      runData.profile = {
+        weight: Number(document.getElementById('pWeight').value) || 80,
+        height: Number(document.getElementById('pHeight').value) || 178,
+        age: Number(document.getElementById('pAge').value) || 30,
+        goalKm: Number(document.getElementById('pGoalKm').value) || 25,
+        goal5k: Number(document.getElementById('pGoal5k').value) || 24,
+      };
+      saveRunData();
+      renderAll();
+      alert('Perfil salvo!');
+    }
+
+    function estimateKcal(distKm, timeMin, elevM, weightKg) {
+      const pace = distKm > 0 ? timeMin / distKm : 6;
+      const met = pace > 7 ? 7.5 : pace > 5.5 ? 9.8 : pace > 4.7 ? 11.5 : 13.5;
+      const elevBonus = (elevM || 0) * 0.04 * (weightKg / 70);
+      return Math.round((met * weightKg * (timeMin / 60)) + elevBonus);
+    }
+
+    function addRun() {
+      const dist = Number(document.getElementById('rDist').value) || 0;
+      const time = Number(document.getElementById('rTime').value) || 0;
+      if (dist <= 0 || time <= 0) return;
+      const elev = Number(document.getElementById('rElev').value) || 0;
+      const kcal = estimateKcal(dist, time, elev, runData.profile.weight);
+      runData.runs.unshift({
+        date: document.getElementById('rDate').value,
+        type: document.getElementById('rType').value,
+        dist, time, elev, kcal,
+        pace: +(time / dist).toFixed(2)
+      });
+      saveRunData();
+      renderAll();
+    }
+
+    function renderAll() {
+      const cutoff = Date.now() - 7 * 86400000;
+      const recent = runData.runs.filter(r => new Date(r.date + 'T12:00:00').getTime() >= cutoff);
+      const km7 = recent.reduce((a, r) => a + r.dist, 0);
+      const kcal7 = recent.reduce((a, r) => a + r.kcal, 0);
+      const hasInterval = recent.some(r => r.type === 'Intervalado');
+
+      const strength = JSON.parse(localStorage.getItem(STRENGTH_KEY) || '{}');
+      const sVol = (strength.history || []).slice(0, 5).reduce((a, h) => a + (h.volume || 0), 0);
+
+      const goalKm = runData.profile.goalKm || 25;
+      document.getElementById('kpiKm').textContent = `${km7.toFixed(1)} km`;
+      document.getElementById('kpiGoalPct').textContent = `${Math.round((km7 / goalKm) * 100)}% da meta`;
+      document.getElementById('kpiKcal').textContent = `${kcal7.toLocaleString('pt-BR')} kcal`;
+
+      let interference = 'Baixa';
+      if (km7 >= goalKm * 1.2 || (hasInterval && km7 > 20)) interference = 'Moderada-Alta';
+      else if (km7 >= goalKm * 0.7 || hasInterval) interference = 'Moderada';
+
+      document.getElementById('kpiInterference').textContent = interference;
+      document.getElementById('kpiStrengthVol').textContent = `Vol força: ${sVol.toLocaleString('pt-BR')} kg`;
+
+      const proj = interference === 'Moderada-Alta'
+        ? 'Foco em enduro; risco leve de estagnação de pernas'
+        : sVol > 0
+          ? 'Manutenção/ganho leve de força + base aeróbica'
+          : 'Registre treinos no index.html p/ cruzar';
+      document.getElementById('kpiProjection').textContent = proj;
+
+      document.getElementById('runList').innerHTML = runData.runs.slice(0, 15).map(r => `
+        <div class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+          <div><strong>${r.date}</strong> • ${r.type} • ${r.dist} km (${r.pace} min/km)</div>
+          <span class="font-bold text-blue-700">${r.kcal} kcal</span>
+        </div>
+      `).join('') || '<p class="text-slate-400">Nenhuma corrida registrada ainda.</p>';
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
